@@ -1,0 +1,41 @@
+Line,Treatment,Test series,Reference period (years),Mean (SD) (Mt CO2e a year),90% half width (Mt CO2e a year)
+MODIS,No disaggregation,,5,−76.5 (186.1),281
+MODIS,No disaggregation,,10,−93.7 (182.0),272
+MODIS,Canada's approach,,5,0.0 (0.0),0
+MODIS,Canada's approach,,10,0.0 (0.0),0
+MODIS,Threshold rule,Burned area,5,25.3 (116.0),178
+MODIS,Threshold rule,Burned area,10,19.8 (112.5),166
+MODIS,Background level,Natural disturbance line,5,5.2 (61.8),109
+MODIS,Background level,Natural disturbance line,10,−3.4 (58.5),104
+MODIS,Background level,Burned area,5,24.1 (55.7),97
+MODIS,Background level,Burned area,10,17.9 (52.9),94
+NBAC,No disaggregation,,5,−42.1 (260.6),469
+NBAC,No disaggregation,,10,−53.7 (250.7),453
+NBAC,No disaggregation,,20,−76.6 (245.9),444
+NBAC,Canada's approach,,5,0.0 (0.0),0
+NBAC,Canada's approach,,10,0.0 (0.0),0
+NBAC,Canada's approach,,20,0.0 (0.0),0
+NBAC,Threshold rule,Burned area,5,−5.2 (124.9),201
+NBAC,Threshold rule,Burned area,10,−9.7 (117.9),190
+NBAC,Threshold rule,Burned area,20,−22.8 (114.1),184
+NBAC,Background level,Natural disturbance line,5,7.7 (73.5),114
+NBAC,Background level,Natural disturbance line,10,2.3 (66.4),107
+NBAC,Background level,Natural disturbance line,20,−12.0 (62.6),102
+NBAC,Background level,Burned area,5,5.7 (72.6),111
+NBAC,Background level,Burned area,10,0.1 (65.1),104
+NBAC,Background level,Burned area,20,−14.2 (61.2),99
+Canada,No disaggregation,,5,−77.9 (222.0),395
+Canada,No disaggregation,,10,−104.2 (213.5),379
+Canada,No disaggregation,,20,−156.0 (209.5),374
+Canada,Canada's approach,,5,0.0 (0.0),0
+Canada,Canada's approach,,10,0.0 (0.0),0
+Canada,Canada's approach,,20,0.0 (0.0),0
+Canada,Threshold rule,Burned area,5,−40.8 (115.6),186
+Canada,Threshold rule,Burned area,10,−59.9 (109.9),178
+Canada,Threshold rule,Burned area,20,−101.8 (107.2),173
+Canada,Background level,Natural disturbance line,5,−3.0 (59.8),89
+Canada,Background level,Natural disturbance line,10,−19.4 (55.1),81
+Canada,Background level,Natural disturbance line,20,−58.3 (55.4),79
+Canada,Background level,Burned area,5,−27.5 (66.7),104
+Canada,Background level,Burned area,10,−47.0 (60.8),98
+Canada,Background level,Burned area,20,−88.3 (58.6),94

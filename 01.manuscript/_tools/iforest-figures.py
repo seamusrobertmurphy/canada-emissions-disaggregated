@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Collect the figure files iForest asks for, after a render of the dated manuscript.
+
+The guide, saved as 04.references/iForest-guide-for-authors-20261205.txt, asks for
+each figure "as a separate file", "300dpi or above, at least 18.0 cm in width", in
+"EPS/PDF format (especially suitable for diagrams) or JPEG/TIFF format (preferred
+format for photos or images)", with a file name such as fig1.jpg.
+
+The render writes every figure to 03.outputs/PNG/. This script copies the three
+figures of the main text and the supplementary figure into
+01.manuscript/Figures-DATE/, the map as a TIFF and the two graphs as PDF, and stops
+with an error if a file is missing, narrower than 18.0 cm or under 300 dpi. Run it
+before the tracked files under 03.outputs/PNG/ are put back.
+
+Run:  python3 01.manuscript/_tools/iforest-figures.py 01.manuscript/Manuscript-DATE.qmd
+"""
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+from PIL import Image
+
+src = pathlib.Path(sys.argv[1]).resolve()
+date = re.search(r"(\d{8})", src.name).group(1)
+png = src.parent.parent / "03.outputs" / "PNG"
+out = src.parent / f"Figures-{date}"
+out.mkdir(exist_ok=True)
+Image.MAX_IMAGE_PIXELS = None
+
+def raster(name, target, dpi=300):
+    im = Image.open(png / name)
+    cm = im.width / dpi * 2.54
+    if cm < 18.0:
+        raise SystemExit(f"{name} is {cm:.2f} cm wide at {dpi} dpi, under 18.0 cm")
+    if target.suffix == ".tif":
+        im.convert("RGB").save(target, compression="tiff_lzw", dpi=(dpi, dpi))
+    else:
+        shutil.copy(png / name, target)
+    return f"{target.name}: {im.width} x {im.height} px, {cm:.2f} cm wide at {dpi} dpi, {target.stat().st_size / 1e6:.2f} Mb"
+
+def vector(name, target):
+    shutil.copy(png / name, target)
+    size = re.search(r"Page size:\s+([\d.]+) x ([\d.]+) pts", subprocess.run(["pdfinfo", str(target)], capture_output=True, text=True).stdout)
+    cm = float(size.group(1)) / 72 * 2.54
+    if cm < 18.0:
+        raise SystemExit(f"{name} is {cm:.2f} cm wide, under 18.0 cm")
+    return f"{target.name}: vector PDF, {cm:.2f} cm wide, {target.stat().st_size / 1e6:.2f} Mb"
+
+for line in (raster("fig-zones-1.png", out / "fig1.tif"), vector("fig-accounts-1.pdf", out / "fig2.pdf"),
+             vector("fig-lines-1.pdf", out / "fig3.pdf"), raster("fig-cause-1.png", out / "figS1.png")):
+    print(" ", line)

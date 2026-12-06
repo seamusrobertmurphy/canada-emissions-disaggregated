@@ -56,6 +56,8 @@ BODY_ROW_CM = 0.6
 TABLE_PT = 8
 JUSTIFY = "left"
 
+KEEP_CAPTIONS = "--keep-captions" in sys.argv
+
 cm_to_twips = lambda cm: int(round(cm * 1440 / 2.54))
 
 # Word's default cell margins, 0.19 cm each side, plus a little slack
@@ -473,8 +475,10 @@ def process(path):
             print(f"    {caption[:40] or 'a table'}: landscape page, {landscape_width * 2.54 / 1440:.1f} cm wide")
         n += 1
     own_landscape_pages(body, base, wide)
-    captions = sum(journal_caption(p) for p in root.iter(w("p"))
-                   if (s := p.find(f"{w('pPr')}/{w('pStyle')}")) is not None and "aption" in s.get(w("val")))
+    # --keep-captions leaves every caption as rendered, for a journal other than Climatic Change
+    captions = 0 if KEEP_CAPTIONS else sum(
+        journal_caption(p) for p in root.iter(w("p"))
+        if (s := p.find(f"{w('pPr')}/{w('pStyle')}")) is not None and "aption" in s.get(w("val")))
     print(f"    {captions} captions set to the journal's form, bold label, no end punctuation")
     parts["word/document.xml"] = etree.tostring(root, xml_declaration=True,
                                                 encoding="UTF-8", standalone=True)
@@ -489,7 +493,7 @@ def process(path):
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--keep-captions"]
     if not args:
         # Quarto sets this to the newline-separated list of files it just wrote,
         # which is what the post-render hook in _quarto.yml relies on.
