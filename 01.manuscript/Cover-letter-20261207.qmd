@@ -1,0 +1,23 @@
+---
+format:
+  docx:
+    reference-doc: ../04.references/style-letter.docx
+---
+
+6 December 2026
+
+The Editors, iForest
+
+Dear Editors,
+
+I submit "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances" as a Research Article.
+
+Guidelines of the Intergovernmental Panel on Climate Change let a country report natural disturbance apart from its managed land total. They left the method and the length of the record to each country, and few studies had compared them on one national record. This study compared four treatments of natural disturbance on three yearly series for Canada's managed forest from 1972 to 2024. Two series were rebuilt with the guidelines' Tier 1 method, and the third was Canada's inventory series. With management fixed, the treatments' mean annual reductions spread over 49.8 Mt CO~2~e on the burned area composite's series and 77.9 Mt on Canada's. Baseline length moved any treatment's mean by at most 6.8 and 16.2 Mt. Under the background level of the 2013 Kyoto Protocol Supplement, a baseline of 45 years instead of 13 cut the 90% half width from 111 to 58 Mt.
+
+The work concerns forest inventory, forest monitoring and wildfire, within the scope of iForest. All of its code runs inside the manuscript source, which is in a public repository.
+
+The manuscript has three figures and five tables, 48 references and nine supplementary files. It is original, unpublished and not under consideration by another journal. I am the sole author, have no competing interests and received no funding.
+
+Yours sincerely,
+
+Dr. Seamus Murphy

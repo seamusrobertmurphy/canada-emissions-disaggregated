@@ -40,6 +40,9 @@ PROSE = ["Abstract", "Introduction", "Materials and Methods", "Results", "Discus
 END = ["References", "Tables", "Figure legends", "Supplementary material"]
 MENTION = re.compile(r"\b(Tab|Fig)\.[\s ](S?)(\d+)")
 CITATION = re.compile(r"\([^()]*\b(?:19|20)\d{2}[a-z]?\b[^()]*\)")
+# In an abstract a citation is a name before a year. A parenthesis of study years alone gives the design.
+ABSTRACT_CITATION = re.compile(r"\([^()]*\b[A-Z][\w’'.\-]*(?: et al\.)? (?:19|20)\d{2}[a-z]?\b[^()]*\)")
+UNPRINTED_YEAR = re.compile(r"abstract number ((?:19|20)\d{2}) is not printed")
 # a test or an estimate in parentheses, such as (F(4, 7996) = 215.266, p < 0.001), is not counted as words
 STATISTIC = re.compile(r"\((?:[^()]|\([^()]*\))*[=<](?:[^()]|\([^()]*\))*\)")
 ABBREVIATION = re.compile(r"\b(et al|Fig|Tab|pp|p|vs|e\.g|i\.e|No|Vol|Ch|Eq)\.(?=[\s\u00a0])")
@@ -55,11 +58,15 @@ def check_abstract(sec):
     n = len(abstract.split())
     if n > ABSTRACT_MAX:
         bad.append(f"abstract has {n} words, over {ABSTRACT_MAX}")
-    if CITATION.search(abstract):
-        bad.append(f"abstract cites a reference: {CITATION.search(abstract).group(0)}")
+    if ABSTRACT_CITATION.search(abstract):
+        bad.append(f"abstract cites a reference: {ABSTRACT_CITATION.search(abstract).group(0)}")
     # a design number, such as a sample size, is printed in the Methods
     merged = dict(sec, Results=sec.get("Materials and Methods", []) + sec.get("Results", []) + sec.get("Tables", []))
     more, note = base.check_abstract(merged)
+    # the year of a guideline named in the abstract is printed in the Introduction
+    intro = text_of(sec, ["Introduction"])
+    printed = lambda y: re.search(r"(?<![\d.,])" + y + r"(?!\d|[.,]\d)", intro)
+    more = [b for b in more if not (UNPRINTED_YEAR.match(b) and printed(UNPRINTED_YEAR.match(b).group(1)))]
     return bad + more, f"{n} words, {note}"
 
 
@@ -226,8 +233,8 @@ def selftest(docx, scratch, words):
 
     faults = [
         ("1 listed words", in_source, "listed word"),
-        ("2 abstract", in_docx("On Canada’s managed forest", "In 987.65 cases on Canada’s managed forest"), "987.65"),
-        ("3 glossary counts", in_docx("On Canada’s managed forest", "With five treatments on Canada’s managed forest"), "five treatments"),
+        ("2 abstract", in_docx("This study compared four", "In 987.65 cases this study compared four"), "987.65"),
+        ("3 glossary counts", in_docx("This study compared four", "With five treatments, this study compared four"), "five treatments"),
         ("4 references", in_source, "works cited in"),
         ("5 tables and figures", in_docx("Tab. 1", "Tab. 9"), "9 is cited but absent"),
         ("6 supplementary items", lambda copy: (copy / f"Supplementary-{date}" / "Tab_S1.pdf").unlink(), "Tab_S1.pdf"),
