@@ -21,7 +21,11 @@ wrapper table that holds the caption. This script, run on the raw render:
     wide one its own landscape page
   * starts each table, the figure legends and the supplementary list on a new page
 
-Run:  python3 01.manuscript/_tools/iforest-layout.py <file.docx>
+With --in-place, asked by Seamus on 7 December 2026 to read the paper with its tables and
+maps where the text cites them, the tables and figures stay where Quarto put them, and only
+the spacing, fonts and table geometry are set. The file is then not laid out for upload.
+
+Run:  python3 01.manuscript/_tools/iforest-layout.py [--in-place] <file.docx>
 Stops with an error if it finds no float, or a float it cannot class.
 """
 import copy
@@ -67,7 +71,7 @@ def write(path, parts):
     shutil.move(tmp, path)
 
 
-def main(path):
+def main(path, in_place=False):
     path = pathlib.Path(path)
     with zipfile.ZipFile(path) as z:
         parts = {n: z.read(n) for n in z.namelist()}
@@ -96,12 +100,16 @@ def main(path):
 
     dropped = set()
     block = []
-    if tables:
+    if in_place:
+        tables_moved, figures_moved = [], []
+    else:
+        tables_moved, figures_moved = tables, figures
+    if tables_moved:
         block.append(heading(refs, "Tables"))
         for t in tables:
             body.remove(t)
             block.append(t)
-    if figures:
+    if figures_moved:
         block.append(heading(refs, "Figure legends"))
         for f in figures:
             legends = [p for p in f.iter(w("p")) if re.match(r"Fig\.[\s ]\d+", text(p))]
@@ -153,6 +161,10 @@ def main(path):
     write(path, parts)
 
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("format-tables.py")), "--keep-captions", str(path)], check=True)
+    if in_place:
+        print(f"  {path.name}: {len(tables)} tables and {len(figures)} figures left in place, {len(fonts)} embedded fonts "
+              f"dropped, {spaced} styles set to double spacing, {path.stat().st_size / 1e6:.2f} Mb")
+        return
 
     # a new page before each table, the figure legends and the supplementary list, unless a
     # section break, which format-tables.py writes around a landscape table, already gives one
@@ -181,5 +193,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    for f in sys.argv[1:]:
-        main(f)
+    flags = {"--in-place"}
+    for f in [a for a in sys.argv[1:] if a not in flags]:
+        main(f, in_place="--in-place" in sys.argv)
