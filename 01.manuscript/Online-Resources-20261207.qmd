@@ -30,10 +30,14 @@ read_tbl <- function(f) readr::read_csv(file.path("../03.outputs/TBL", f), show_
 
 Supplementary material of the article. Each item is cited in the article by its name, and each is also supplied as its own file. The code that produced every table and figure is in the article's source file in the repository named in the Data availability statement.
 
-**Tab. S1** Tier 1 defaults of the 2006 Guidelines matched to Canada's ecological zones. The zones and their codes followed the ecological zone table of the forest land chapter, and the area was each zone's extent within Canada. Biomass consumption was the product of fuel load and combustion factor in the IPCC biomass consumption table, as mean and standard error. The combustion factor came from the IPCC combustion factor table, as mean and standard deviation. The combustion factor table gave no wildfire value for other temperate forests or for grassland, so the values of all other temperate forests and of all savanna grasslands were used. The emission factors were the IPCC emission factor row named, as mean and standard deviation. Tundra had no printed error and no combustion factor.
+**Tab. S1** Tier 1 defaults of the 2006 Guidelines matched to Canada's ecological zones. The zones and their codes followed the ecological zone table of the forest land chapter, and the area was each zone's extent within Canada. Biomass consumption was the product of fuel load and combustion factor in the IPCC biomass consumption table, as mean and standard error. The combustion factor came from the IPCC combustion factor table, as mean and standard deviation. The combustion factor table gave no wildfire value for other temperate forests or for grassland, so the values of all other temperate forests and of all savanna grasslands were used. The emission factors were the IPCC emission factor row named, as mean and standard deviation. Tundra had no printed error and no combustion factor. The second part gave the rows left out of Tab. 1, the other IPCC fire types and vegetation and the drained peat row of the 2013 Wetlands Supplement.
 
 ```{r}
 fmt_tbl(read_tbl("tbl-defaults.csv"))
+```
+
+```{r}
+fmt_tbl(read_tbl("tbl-rows-s1.csv"), right = c("Biomass consumption (t/ha)", "Combustion factor"))
 ```
 
 **Tab. S2** Burned area inside the managed forest map from the Landsat check and from the National Burned Area Composite, 1985 to 2024. The check mapped each agency fire over 200 ha in the Canadian National Fire Database with one threshold of the relative differenced vegetation index, as the article's Methods describe. Fires not mapped had no usable Landsat image before or after the fire, except one fire of 2018, whose extent was too large to process.

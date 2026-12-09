@@ -7,7 +7,7 @@ Online-Resources-DATE.qmd at its "**Tab. S1**" and "**Fig. S1**" items, renders
 each item with its caption to a plain web page, and prints that page to PDF
 with headless Chrome, which keeps every table cell on the lines flextable set.
 A table whose PDF runs past one page is written as a one-sheet .xlsx instead,
-from the same CSV the item reads, with its caption in the first row.
+from the CSV files the item reads, one after another, with its caption in the first row.
 
 Run from the repository root:
   python3 01.manuscript/_tools/build-supplementary.py 01.manuscript/Online-Resources-DATE.qmd
@@ -63,9 +63,12 @@ for item in items:
         ws.title = stem
         ws.append([f"{name} {caption}"])
         ws.append([])
-        with open(here.parent / "03.outputs" / "TBL" / table.group(1), newline="", encoding="utf-8") as f:
-            for r in csv.reader(f):
-                ws.append(r)
+        for k, csv_name in enumerate(re.findall(r'read_tbl\("([^"]+)"\)', item)):
+            if k:
+                ws.append([])
+            with open(here.parent / "03.outputs" / "TBL" / csv_name, newline="", encoding="utf-8") as f:
+                for r in csv.reader(f):
+                    ws.append(r)
         file, fmt = f"{stem}.xlsx", "XLSX"
         wb.save(out / file)
     for f in (tmp, page):

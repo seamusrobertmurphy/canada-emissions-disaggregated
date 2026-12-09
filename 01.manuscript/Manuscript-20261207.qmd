@@ -99,6 +99,10 @@ fmt_t <- function(fit, term) {
   paste0("(*t*(", stats::df.residual(fit), ") = ", formatC(s[[3]], format = "f", digits = 3), ", *p* ", fmt_p(s[[4]]), ")")
 }
 fmt_paired <- \(tt) paste0("(*t*(", tt$parameter, ") = ", formatC(tt$statistic, format = "f", digits = 3), ", *p* ", fmt_p(tt$p.value), ")")
+m1 <- \(x) sprintf("%.1f", mean(x))
+sd_ci <- \(x) sprintf("*SD* = %.1f, 95%% CI [%.1f, %.1f]", stats::sd(x), stats::t.test(x)$conf.int[1], stats::t.test(x)$conf.int[2])
+ci_of <- \(tt, d = 1) paste0("95% CI [", num(tt$conf.int[1], d), ", ", num(tt$conf.int[2], d), "]")
+tp <- \(tt) sub("^\\((.*)\\)$", "\\1", fmt_paired(tt))
 ```
 
 ```{r}
@@ -962,16 +966,16 @@ mm <- \(est, m, n, col = "mean") dplyr::filter(method_means, estimate == est, me
 net_of <- \(est, m, n, yrs = 1990:2024) dplyr::filter(yearly, estimate == est, method == m, n == !!n, year %in% yrs)$net
 extreme_of <- \(m, n) dplyr::filter(yearly, estimate == "NBAC", method == m, n == !!n, extreme)$year
 in_words <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
-by_baseline <- \(est, m) stats::setNames(purrr::map(baselines, \(n) num(mm(est, m, n))), paste0(baselines, "yrs"))
+by_baseline <- \(est, m) stats::setNames(purrr::map(baselines, \(n) num(mm(est, m, n))), paste0(baselines, " yrs"))
 methods_table <- dplyr::bind_cols(
   tibble::tibble(Method = c("Stand disaggregation, Canada's inventory", "No disaggregation", "Threshold rule", "Background level"),
     `Disaggregation filter` = c("Stand with over 20% of biomass killed", "None", "Year with burned area above mean plus 2 SD", "Year with burned area above mean plus 2 SD"),
-    `Sampling method` = c("Every stand, every year", "None", "All baseline years", "Baseline years left after the years above mean plus 2 SD are removed, repeated until none is above"),
+    `Sampling method` = c("Every stand, every year", "None", "All baseline years", "Baseline years left after years above mean plus 2 SD are removed, repeated until none is above"),
     `Left out of the national total` = c("That stand, until harvest age", "Nothing", "All fire of that year", "Fire above the mean of those years"),
     `Baseline extent` = c("None", "None", "13, 30 or 53 years to 2024", "13, 30 or 53 years to 2024")),
   dplyr::bind_rows(by_baseline("Canada", "canada"), by_baseline("NBAC", "none"), by_baseline("NBAC", "threshold"), by_baseline("NBAC", "background")))
 yearly_table <- tibble::tibble(Year = 1990:2024, `Stand disaggregation` = num(net_of("Canada", "canada", 13)), `No disaggregation` = num(net_of("NBAC", "none", 13)),
-  `Threshold rule` = num(net_of("NBAC", "threshold", 13)), `13yrs` = num(net_of("NBAC", "background", 13)), `30yrs` = num(net_of("NBAC", "background", 30)), `53yrs` = num(net_of("NBAC", "background", 53)))
+  `Threshold rule` = num(net_of("NBAC", "threshold", 13)), `13 yrs` = num(net_of("NBAC", "background", 13)), `30 yrs` = num(net_of("NBAC", "background", 30)), `53 yrs` = num(net_of("NBAC", "background", 53)))
 stopifnot(identical(net_of("NBAC", "threshold", 13), net_of("NBAC", "threshold", 30)), identical(net_of("NBAC", "threshold", 13), net_of("NBAC", "threshold", 53)))
 versus <- \(est, m, n, est0 = "Canada", m0 = "canada", n0 = 13) stats::t.test(net_of(est, m, n), net_of(est0, m0, n0), paired = TRUE)
 fmt_diff <- \(tt) paste0(num(tt$estimate), " Mt CO~2~e a year, 95% CI [", num(tt$conf.int[1]), ", ", num(tt$conf.int[2]), "] ", fmt_paired(tt))
@@ -1032,44 +1036,19 @@ Rather than re-estimating Canada's national inventory, this study isolated how d
 
 ## Fire emission estimates
 
-The study covered Canada's managed forest from 1990 to 2024, the years of Canada's 2026 national inventory report [@eccc2026nir]. Burned area came from the National Burned Area Composite for 1972 to 2024, the record from which the inventory took its wildfire areas [@cfs2026nbac; @eccc2026nir, p. 432]. Fire emissions at every tier followed Equation 2.27 of the 2006 Guidelines, and the tiers differed in their data [@ipcc2006guidelines, pp. 2.42-2.43]. The IPCC decision tree for fire led to Tier 3 where detailed data on biomass burning could be used in "advanced models or methods" [@ipcc2006guidelines, p. 2.44]. Tier 2 used country-specific activity data and emission factors, and Tier 1 used "aggregate data and default emission factors" [@ipcc2006guidelines, p. 2.44].
-
-::: {custom-style="IPCC Equation"}
-**EQUATION 2.27** [Estimation of greenhouse gas emissions from fire]{.smallcaps}
+This study examined Canada's managed forest from 1990 to 2024, spanning the reporting period of Canada's 2026 National Inventory Report [NIR, @eccc2026nir], using wildfire perimeters from the 1972 to 2024 National Burned Area Composite (NBAC), the activity-data record underlying the inventory [@cfs2026nbac; @eccc2026nir, p. 432]. Across all IPCC method tiers, fire emissions follow Equation 2.27 of the 2006 IPCC Guidelines [@ipcc2006guidelines, pp. 2.42-2.43],
 
 $$L_{\text{fire}} = A \cdot M_{B} \cdot C_{f} \cdot G_{ef} \cdot 10^{-3}$$
 
-Where\
-$L_{\text{fire}}$ = amount of greenhouse gas emissions from fire, tonnes of each GHG e.g., CH~4~, N~2~O, etc.\
-$A$ = area burnt, ha\
-$M_{B}$ = mass of fuel available for combustion, tonnes ha^-1^\
-$C_{f}$ = combustion factor, dimensionless\
-$G_{ef}$ = emission factor, g kg^-1^ dry matter burnt
+where $L_{\text{fire}}$ is greenhouse gas emissions from fire (t of each gas, such as CH~4~ and N~2~O), $A$ is burned area (ha), $M_{B}$ is fuel mass available for combustion (t ha^-1^), $C_{f}$ is the dimensionless combustion factor, and $G_{ef}$ is the emission factor (g kg^-1^ dry matter burned). Whereas Tier 3 applies detailed biomass-burning data in "advanced models or methods" and Tier 2 uses country-specific activity data and emission factors, Tier 1 relies on "aggregate data and default emission factors" [@ipcc2006guidelines, p. 2.44], replacing the product $M_{B} \cdot C_{f}$ with a single default value for biomass consumption [@ipcc2006guidelines, pp. 2.43, 2.45-2.46].
 
-Reproduced from Chapter 2 of Volume 4 of the 2006 Guidelines, pages 2.42 to 2.43, with the notes under the terms omitted [@ipcc2006guidelines].
-:::
+Tier 1 uncertainties were propagated using Equations 3.1 (multiplication) and 3.2 (addition and subtraction) of the 2019 Refinement [@paciornik2019uncertainties, pp. 3.18-3.19],
 
-Without data for M~B~ and C~f~, Tier 1 took a default for their product, biomass consumption [@ipcc2006guidelines, pp. 2.43, 2.45-2.46]. The Tier 1 uncertainty was propagated by Equations 3.1 and 3.2 of the 2019 Refinement's uncertainty chapter [@paciornik2019uncertainties, pp. 3.18-3.19]. Each term's uncertainty was 1.96 times the printed standard error or standard deviation over its mean, and burned area was given none. The chapter called Equation 3.1 "reasonably accurate as long as the percentage uncertainty is less than approximately 30%" [@paciornik2019uncertainties, p. 3.18].
+$$U_{\text{total}} = \sqrt{\sum_{i=1}^{n} U_{i}^{2}} \quad \text{and} \quad U_{\text{total}} = \frac{\sqrt{\sum_{i=1}^{n} \left(U_{i} \cdot x_{i}\right)^{2}}}{\left| \sum_{i=1}^{n} x_{i} \right|}$$
 
-::: {custom-style="IPCC Equation"}
-**EQUATION 3.1 (UPDATED)** [Combining uncertainties, Approach 1, multiplication]{.smallcaps}
+where $U_{\text{total}}$ is the percentage uncertainty (half the 95% confidence interval divided by the total) of the product or sum, $U_{i}$ is the percentage uncertainty of each combined quantity $x_{i}$ (1.96 times the published standard error or standard deviation divided by the mean, with zero uncertainty assigned to burned area), and $n$ is the number of quantities. Equation 3.1 is "reasonably accurate as long as the percentage uncertainty is less than approximately 30%" [@paciornik2019uncertainties, p. 3.18].
 
-$$U_{\text{total}} = \sqrt{\sum_{i=1}^{n} U_{i}^{2}}$$
-
-**EQUATION 3.2 (UPDATED)** [Combining uncertainties, Approach 1, addition and subtraction]{.smallcaps}
-
-$$U_{\text{total}} = \frac{\sqrt{\sum_{i=1}^{n} \left(U_{i} \cdot x_{i}\right)^{2}}}{\left| \sum_{i=1}^{n} x_{i} \right|}$$
-
-Where\
-$U_{\text{total}}$ = the percentage uncertainty of the product or sum, half the 95 percent confidence interval over the total\
-$U_{i}$ = the percentage uncertainty of each quantity\
-$x_{i}$ = the quantities combined\
-$n$ = the number of quantities combined
-
-Adapted from Chapter 3 of Volume 1 of the 2019 Refinement, pages 3.18 to 3.19 [@paciornik2019uncertainties].
-:::
-
-The Tier 1 strata were the ecological zones of the Food and Agriculture Organization, listed in the forest land chapter of the 2006 Guidelines [@ipcc2006guidelines, pp. 4.8, 4.28, 4.46]. The zones were taken from the Organization's 2010 map [@fao2012gez]. Canada fell in `r xfun::numbers_to_words(nrow(gez))` ecological zones on land, `r sprintf("%.0f", sum(gez$mha[gez$gez_abbrev %in% c("Ba", "Bb", "BM")]))` Mha of them boreal (@fig-zones), and Tab. S1 in Supplementary material listed the Tier 1 defaults for each zone. Each zone took the rows of the IPCC biomass consumption, emission factor and combustion factor tables that its vegetation matched [@ipcc2006guidelines, pp. 2.45-2.49]. The 5 arc minute IPCC default soil raster gave eight classes, organic, sandy, wetland, volcanic, spodic, high activity clay, low activity clay and other [@batjes2010ipcc]. The MCD12Q1 map of 2023 gave land cover [@friedl2022mcd12q1]. The composite gave each fire's cause, natural, human or unknown, its start date and its province [@cfs2026nbac].
+Spatial stratification followed the Food and Agriculture Organization (FAO) 2010 ecological zones listed in the 2006 Guidelines [@ipcc2006guidelines, pp. 4.8, 4.28, 4.46; @fao2012gez], intersecting `r xfun::numbers_to_words(nrow(gez))` terrestrial zones across Canada, including `r sprintf("%.0f", sum(gez$mha[gez$gez_abbrev %in% c("Ba", "Bb", "BM")]))` Mha of boreal forest (@fig-zones; zone-specific defaults in Tab. S1 in Supplementary Material), matched by vegetation to IPCC biomass consumption, combustion factor, and emission factor tables [@ipcc2006guidelines, pp. 2.45-2.49]. Additional spatial attributes came from the 5 arc-minute IPCC default soil raster [eight classes, organic, sandy, wetland, volcanic, spodic, high-activity clay, low-activity clay, and other, @batjes2010ipcc], 2023 MCD12Q1 land cover [@friedl2022mcd12q1], and NBAC attributes for fire cause (natural, human, or unknown), start date, and province [@cfs2026nbac].
 
 ```{r}
 #| label: or-defaults
@@ -1080,7 +1059,7 @@ fmt_tbl(defaults, right = c("Area (Mha)", "Biomass consumption (t/ha)", "Combust
 
 ```{r}
 #| label: fig-zones
-#| fig-cap: "The global default layers of the Tier 1 fire estimate beside the national datasets of the higher tiers, four maps on one scale in EPSG:3978. (a) The ecological zones of FAO 2010, the default stratification of the IPCC biomass consumption table [@ipcc2006guidelines, pp. 2.45-2.46]. (b) The fuel types of the Fire Behaviour Prediction System, 2026 release, grouped by fuel. (c) The IPCC default soil classes. (d) The peatland map of the Canadian Forest Service, bog and fen by canopy. Map lines delineate study areas and do not necessarily depict accepted national boundaries."
+#| fig-cap: "Global default layers of the Tier 1 fire estimate beside national datasets of higher tiers, mapped at one scale in EPSG:3978. (a) FAO 2010 ecological zones used to stratify IPCC biomass consumption defaults [@ipcc2006guidelines, pp. 2.45-2.46]; (b) Fire Behaviour Prediction System fuel types (2026 release) grouped by fuel category; (c) IPCC default soil classes; and (d) Canadian Forest Service peatland map showing bog and fen by canopy."
 #| fig-width: 7.1
 #| fig-height: 6.98
 map_theme <- ggplot2::theme_minimal(base_size = 7) + ggplot2::theme(
@@ -1110,80 +1089,40 @@ patchwork::wrap_plots(
   raster_panel(cfs_peat_r, cfs_peat_cols, 3, "(d) Peatland map of the Canadian Forest Service"), ncol = 2)
 ```
 
-Each wildfire perimeter of the composite was laid on a 250 m grid, with prescribed burns left out as in Canada's inventory [@cfs2026nbac; @eccc2026nir]. Each perimeter took the composite's adjusted area where it gave one. That adjustment reduced the area in the agency fire database by "approximately 11%" a year on average [@skakun2021area, p. 1]. Each burned hectare was keyed to its ecological zone, organic soil, the managed boreal forest and the boreal extent [@boucher2025world]. A hectare counted as managed when it lay in a forest zone of the managed boreal forest, or in a temperate forest zone outside the boreal extent. That land covered `r num(sum(managed_area$mha))` Mha, against 230 Mha of managed forest in Canada's report [@eccc2026nir, p. 201]. Of it, `r num(managed_area$mha[1])` Mha lay in the managed boreal forest and `r num(managed_area$mha[2])` Mha in temperate forest zones outside the boreal extent. The composite gave no fire type, so each boreal hectare took the general wildfire row and each temperate hectare the wildfire row of other temperate forests (@tbl-rows). The IPCC biomass consumption table gave peat a fuel of 41 tonnes per hectare (*SE* = 1.4), but the emission factor table had no peat row [@ipcc2006guidelines, pp. 2.45-2.47]. The 2013 Wetlands Supplement gave peat fuel loads and emission factors for undrained and drained organic soils, in Equation 2.8 and two default tables [@ipcc2014wetlands, pp. 2.37-2.41]. A fire on organic soil therefore had a second term, the undrained peat row of 66 tonnes per hectare with the boreal and temperate emission factors. Methane and nitrous oxide were converted at the inventory's warming potentials of 28 and 265 [@eccc2026nir].
+NBAC wildfire perimeters, excluding prescribed burns as in Canada's inventory [@cfs2026nbac; @eccc2026nir], were rasterized onto a 250 m grid using each perimeter's adjusted area where available, which reduces agency-reported burned area by "approximately 11%" per year on average [@skakun2021area, p. 1]. Burned hectares were intersected with ecological zone, organic soil, managed boreal forest, and boreal extent boundaries [@boucher2025world]. Hectares were classified as managed if they lay within a forest zone of the managed boreal forest (`r num(managed_area$mha[1])` Mha) or a temperate forest zone outside the boreal extent (`r num(managed_area$mha[2])` Mha), totaling `r num(sum(managed_area$mha))` Mha compared with 230 Mha of managed forest in Canada's NIR [@eccc2026nir, p. 201].
+
+Because NBAC does not classify fire type, boreal hectares used the general wildfire defaults and temperate hectares used the other temperate forest wildfire defaults (@tbl-rows). Although the 2006 IPCC biomass consumption table lists peatland fuel (41 t ha^-1^, *SE* = 1.4), its emission factor table omits peat [@ipcc2006guidelines, pp. 2.45-2.47]. Fires on organic soils therefore added a second term following Equation 2.8 of the 2013 Wetlands Supplement (identical in form to Equation 2.27), using the undrained peat defaults for boreal and temperate forests in @tbl-rows\ [@ipcc2014wetlands, pp. 2.37-2.41]. Methane and nitrous oxide emissions were converted to CO~2~e using the NIR global warming potentials of 28 and 265 [@eccc2026nir].
 
 ```{r}
 #| label: tbl-rows
-#| tbl-cap: "Rows of the 2006 IPCC Guidelines for Canada's vegetation, with biomass consumption as mean and standard error and the combustion factor as mean and standard deviation [@ipcc2006guidelines, pp. 2.45-2.49]. The emission factor row is the row of the IPCC emission factor table each vegetation type took [@ipcc2006guidelines, p. 2.47]. The organic soil rows are those of the 2013 Wetlands Supplement, as mean and 95% interval [@ipcc2014wetlands, pp. 2.40-2.41]. The Supplement gave emission factors of 362 ± 41 g of carbon dioxide carbon and 9 ± 4 g of methane per kilogram. A blank is a value the table did not print."
-readr::write_csv(rows_table, "03.outputs/TBL/tbl-rows.csv")
-fmt_tbl(rows_table, right = c("Biomass consumption (t/ha)", "Combustion factor"))
+#| tbl-cap: "Default parameters from the 2006 IPCC Guidelines [@ipcc2006guidelines, pp. 2.45-2.49] and 2013 Wetlands Supplement [@ipcc2014wetlands, pp. 2.40-2.41] applied in the Tier 1 wildfire model for Canada's managed forests. Biomass consumption is reported as mean (SE) for 2006 IPCC rows and mean (95% CI) for the organic soil row; combustion factor is reported as mean (SD). Wetlands Supplement emission factors are 362 ± 41 g CO~2~-C kg^-1^ and 9 ± 4 g CH~4~ kg^-1^. Additional IPCC defaults for specific fire types (crown, surface, post-logging slash burn, land clearing, and all-fire averages), non-forest vegetation (shrublands, savanna grasslands, tundra, and 2006 peatland), and drained organic soils are provided in Tab. S1 in Supplementary Material."
+rows_table_1 <- rows_table |>
+  dplyr::filter(Subcategory %in% c("Wildfire (general)", "Wildfire", "Wildfire (undrained peat)")) |>
+  dplyr::rename(`Biomass consumption (t ha⁻¹)` = `Biomass consumption (t/ha)`)
+readr::write_csv(rows_table_1, "03.outputs/TBL/tbl-rows.csv")
+readr::write_csv(dplyr::filter(rows_table, !Subcategory %in% rows_table_1$Subcategory), "03.outputs/TBL/tbl-rows-s1.csv")
+fmt_tbl(rows_table_1, right = c("Biomass consumption (t ha⁻¹)", "Combustion factor"))
 ```
 
-::: {custom-style="IPCC Equation"}
-**EQUATION 2.8** [Annual CO~2~-C and non-CO~2~ emissions from organic soil fire]{.smallcaps}
-
-$$L_{\text{fire}} = A \cdot M_{B} \cdot C_{f} \cdot G_{ef} \cdot 10^{-3}$$
-
-Where\
-$L_{\text{fire}}$ = amount of CO~2~ or non-CO~2~ emissions, e.g. CH~4~ from fire, tonnes\
-$A$ = total area burnt annually, ha\
-$M_{B}$ = mass of fuel available for combustion, tonnes ha^-1^ (i.e. mass of dry organic soil fuel)\
-$C_{f}$ = combustion factor, dimensionless\
-$G_{ef}$ = emission factor for each gas, g kg^-1^ dry matter burnt
-
-Reproduced from Chapter 2 of the 2013 Wetlands Supplement, page 2.37, with the references to its tables omitted [@ipcc2014wetlands].
-:::
-
-Trees killed and not burned followed Equation 2.14 at Tier 1, under which "the C contained in the killed biomass is assumed to be immediately released to the atmosphere" [@ipcc2006guidelines, pp. 2.18, 2.42]. Each zone took the above-ground biomass of natural forests in North America older than 20 years, at the midpoint of each range [@ipcc2006guidelines, pp. 4.53-4.54]. The fraction lost was one, because "a stand-replacing disturbance will kill all (fd = 1) biomass" [@ipcc2006guidelines, p. 2.18]. The fuel burned was counted against that biomass first, so the term added only the biomass above the fuel burned. In the three boreal zones, the biomass of `r num(min(biomass_4_7$bw[biomass_4_7$gez_abbrev %in% boreal_zones]))` to `r num(max(biomass_4_7$bw[biomass_4_7$gez_abbrev %in% boreal_zones]))` tonnes per hectare was below the `r num(rows_2_4$mb_cf[rows_2_4$row == "Boreal forest, Wildfire (general)"])` tonnes burned, so the term arose only in temperate zones [@ipcc2006guidelines, p. 2.45]. Regrowth followed Equations 2.9 and 2.10 at Tier 1 [@ipcc2006guidelines, p. 2.15]. Each zone took the above-ground growth of natural forests in North America, at the midpoint where a range was given [@ipcc2006guidelines, pp. 4.57-4.58]. The carbon fraction was 0.47, the value for temperate and boreal forest [@ipcc2006guidelines, p. 4.48]. The ratio of below-ground to above-ground biomass, R, was zero in both equations, as Equation 2.10 required at Tier 1 [@ipcc2006guidelines, p. 2.15]. The burned hectares of one year, zone and soil class formed a cohort, which regrew from the following year. A cohort's removals were counted "until the CO~2~ emissions from natural disturbances are balanced by removals", its fuel burned and killed trees together [@ogle2019generic, p. 2.71]. At Tier 1, countries "report zero changes in carbon stocks or carbon emissions" from dead wood and litter, so the Tier 1 estimate had no decay [@ipcc2006guidelines, p. 2.21].
-
-::: {custom-style="IPCC Equation"}
-**EQUATION 2.14** [Annual carbon losses in biomass due to disturbances]{.smallcaps}
+Trees killed but not burned were modeled under Tier 1 using Equation 2.14 of the 2006 Guidelines, under which "the C contained in the killed biomass is assumed to be immediately released to the atmosphere" [@ipcc2006guidelines, pp. 2.18, 2.42],
 
 $$L_{\text{disturbance}} = A_{\text{disturbance}} \cdot B_{W} \cdot \left( 1 + R \right) \cdot CF \cdot f_{d}$$
 
-Where\
-$L_{\text{disturbance}}$ = annual other losses of carbon, tonnes C yr^-1^\
-$A_{\text{disturbance}}$ = area affected by disturbances, ha yr^-1^\
-$B_{W}$ = average above-ground biomass of land areas affected by disturbances, tonnes d.m. ha^-1^\
-$R$ = ratio of below-ground biomass to above-ground biomass, in tonne d.m. below-ground biomass (tonne d.m. above-ground biomass)^-1^\
-$CF$ = carbon fraction of dry matter, tonne C (tonnes d.m.)^-1^\
-$f_{d}$ = fraction of biomass lost in disturbance
+where $L_{\text{disturbance}}$ is annual biomass carbon loss (t C yr^-1^), $A_{\text{disturbance}}$ is disturbed area (ha yr^-1^), $B_{W}$ is mean above-ground biomass of natural North American forests older than 20 years at the range midpoint [t d.m. ha^-1^, @ipcc2006guidelines, pp. 4.53-4.54], $R$ is the below-ground to above-ground biomass ratio (set to zero at Tier 1), $CF$ is the carbon fraction [0.47 t C (t d.m.)^-1^, @ipcc2006guidelines, p. 4.48], and $f_{d} = 1$ because "a stand-replacing disturbance will kill all ($f_{d} = 1$) biomass" [@ipcc2006guidelines, p. 2.18]. Subtracting burned fuel first ensured this term added only biomass exceeding fuel consumption; because boreal biomass (`r num(min(biomass_4_7$bw[biomass_4_7$gez_abbrev %in% boreal_zones]))`–`r num(max(biomass_4_7$bw[biomass_4_7$gez_abbrev %in% boreal_zones]))` t ha^-1^) fell below the `r num(rows_2_4$mb_cf[rows_2_4$row == "Boreal forest, Wildfire (general)"])` t ha^-1^ boreal fuel default, killed unburned biomass arose only in temperate zones [@ipcc2006guidelines, p. 2.45].
 
-Reproduced from Chapter 2 of Volume 4 of the 2006 Guidelines, page 2.18, with the notes under the terms omitted [@ipcc2006guidelines].
-:::
-
-::: {custom-style="IPCC Equation"}
-**EQUATION 2.9** [Annual increase in biomass carbon stocks due to biomass increment in land remaining in the same land-use category]{.smallcaps}
+Post-fire regrowth followed Equations 2.9 and 2.10 at Tier 1 [@ipcc2006guidelines, p. 2.15],
 
 $$\Delta C_{G} = \sum_{i,j} \left( A_{i,j} \cdot G_{TOTAL_{i,j}} \cdot CF_{i,j} \right)$$
 
-Where\
-$\Delta C_{G}$ = annual increase in biomass carbon stocks due to biomass growth in land remaining in the same land-use category by vegetation type and climatic zone, tonnes C yr^-1^\
-$A$ = area of land remaining in the same land-use category, ha\
-$G_{TOTAL}$ = mean annual biomass growth, tonnes d. m. ha^-1^ yr^-1^\
-$i$ = ecological zone (i = 1 to n)\
-$j$ = climate domain (j = 1 to m)\
-$CF$ = carbon fraction of dry matter, tonne C (tonne d.m.)^-1^
-
-**EQUATION 2.10** [Average annual increment in biomass]{.smallcaps}
-
 $$G_{TOTAL} = \sum \left\{ G_{W} \cdot \left( 1 + R \right) \right\}$$
 
-Where\
-$G_{TOTAL}$ = average annual biomass growth above and below-ground, tonnes d. m. ha^-1^ yr^-1^\
-$G_{W}$ = average annual above-ground biomass growth for a specific woody vegetation type, tonnes d. m. ha^-1^ yr^-1^\
-$R$ = ratio of below-ground biomass to above-ground biomass for a specific vegetation type, in tonne d.m. below-ground biomass (tonne d.m. above-ground biomass)^-1^. R must be set to zero if assuming no changes of below-ground biomass allocation patterns (Tier 1).
+where $\Delta C_{G}$ is annual biomass carbon gain (t C yr^-1^), $A_{i,j}$ is cohort area (ha) in ecological zone $i$ and climate domain $j$, $G_{TOTAL}$ equals midpoint annual above-ground growth $G_{W}$ of North American natural forests [t d.m. ha^-1^ yr^-1^, @ipcc2006guidelines, pp. 4.57-4.58] with $R = 0$, and $CF = 0.47$. Cohorts grouped by fire year, ecological zone, and soil class regrew from the following year, accumulating removals "until the CO~2~ emissions from natural disturbances are balanced by removals" across burned fuel and killed trees [@ogle2019generic, p. 2.71], with dead wood and litter stock changes set to zero without decay [@ipcc2006guidelines, p. 2.21].
 
-Reproduced from Chapter 2 of Volume 4 of the 2006 Guidelines, page 2.15, with the Tier 2 and 3 form of Equation 2.10 and its terms omitted [@ipcc2006guidelines].
-:::
-
-Before `r c2c_first`, the composite held only the fires the agencies had recorded, since its national Landsat change map began that year with `r num(c2c_share_first, 0)`% of the area [@skakun2022extending; @cfs2026nbac]. Before 1984, its perimeters came from Landsat MSS at 60 m, which overestimated burned area by 4.8% against Landsat TM on 40 fires of 1986 [@skakun2024mapping, p. 7]. The composite's confidence interval (CI) averaged 9.7% of each year's area, and it held nearly 5,000 fires, 4 Mha, missing from the agency database [@skakun2022extending, p. 1]. A Landsat burned area for 1985 to 2024 was built in Google Earth Engine after @skakun2024mapping, fire by fire for every agency fire over 200 ha [@cfs2026nfdb]. It used their relative differenced vegetation index with one threshold, 0.12, set where its 1986 area matched the composite's. It was therefore a check of the composite rather than an independent estimate (Tab. S2 in Supplementary material).
-
-For 2023, the Tier 1 estimate was also summed by ecological zone, and by cause, start month, soil class and land cover, for Canada and British Columbia. Zones sharing a row shared its error, so their emissions were summed before the rows were combined in quadrature. Three national layers of a higher tier were set beside the defaults term by term. The fuel types of the Fire Behaviour Prediction System, 2026 release, were grouped into conifer, mixedwood, deciduous, grass and non-fuel from the labels of the catalogue's map service [@cfs2026fbp]. The peatland map of the Canadian Forest Service gave bog and fen by canopy at 250 m [@webster2018spatially]. Each layer was projected to a 2 km grid, where the organic soil of the IPCC raster was compared cell by cell with the peatland map. The 2023 perimeters were laid on the peatland map and the fuel types. The Tier 1 estimate for 2023 was compared with the automated estimates generated by the FAOSTAT algorithm [@fao2025fires].
+Before `r c2c_first`, NBAC held only agency fires, as national Landsat mapping began in `r c2c_first` covering `r num(c2c_share_first, 0)`% of burned area [@skakun2022extending; @cfs2026nbac]. Pre-1984 perimeters from 60 m Landsat MSS overestimated area by 4.8% versus Landsat TM across 40 fires in 1986 [@skakun2024mapping, p. 7]. Overall, NBAC's annual confidence interval (CI) averaged 9.7% of burned area while capturing nearly 5,000 fires (4 Mha) missing from agency records [@skakun2022extending, p. 1]. To verify NBAC consistency, this study mapped 1985 to 2024 Landsat burned area in Google Earth Engine after @skakun2024mapping for agency fires exceeding 200 ha [@cfs2026nfdb], calibrating the relative differenced vegetation index threshold (0.12) to 1986 NBAC area (Tab. S2 in Supplementary Material). For 2023, Tier 1 emissions were also summed by ecological zone, cause, start month, soil class, and land cover for Canada and British Columbia (summing shared-row zones before quadrature error propagation) and compared with automated FAOSTAT estimates [@fao2025fires]. Finally, 2023 perimeters were intersected on a 2 km grid with two higher-tier national layers, the 2026 Fire Behaviour Prediction System fuel types grouped into conifer, mixedwood, deciduous, grass, and non-fuel [@cfs2026fbp], and the 250 m Canadian Forest Service bog and fen peatland map [@webster2018spatially] compared cell by cell against IPCC organic soils.
 
 ## Canada's inventory
 
-The land use sector table of Canada's 2026 national inventory report gave seven categories and their total [@eccc2026nir, p. 195]. Beneath the total, the table gave natural disturbances, marked "Not a reporting category" and "provided solely for transparency purposes" [@eccc2026nir, p. 195]. That entry, the natural disturbance component, was the net balance of emissions and removals from natural disturbances in the managed forest, which the total left out. Every wildfire in the managed forest went to it, whatever its cause. Disturbances that killed a fifth or less of a mature stand's biomass, slash burning and prescribed burning stayed in the total [@eccc2026nir]. The forest values came from CBM-CFS3, which grew each stand along a yield curve and moved its carbon through a disturbance matrix [@kurz2018quantifying]. The model delayed regrowth on "25% of the area burned by wildfires in each year" [@eccc2026nir, p. 429]. Stands it could not match to harvest records before 1990 were "assumed to have been historically initiated by wildfire" [@eccc2026nir, p. 430; @kurz2024revised]. The report split the component into immediate wildfire emissions, post-wildfire emissions and removals, insects and other disturbances [@eccc2026nir, p. 203]. The total and the component were read for Canada and British Columbia for every year from 1990 to 2024. In the Tier 1 estimate of natural disturbance, the Tier 1 fire emissions and regrowth replaced Canada's wildfire parts, and Canada's insect and other disturbances were added unchanged.
+Canada's 2026 NIR reports seven land-use categories and their sectoral total, alongside a separate memo item for natural disturbances marked "Not a reporting category" and "provided solely for transparency purposes" [@eccc2026nir, p. 195]. This natural disturbance component represents the net balance of emissions and removals from natural disturbances in the managed forest excluded from the sectoral total, capturing all managed-forest wildfires regardless of cause, whereas disturbances killing at most 20% of mature stand biomass, slash burning, and prescribed burning remain in the total [@eccc2026nir]. Estimates are generated by CBM-CFS3 using stand yield curves and disturbance matrices [@kurz2018quantifying], assuming delayed regrowth on "25% of the area burned by wildfires in each year" [@eccc2026nir, p. 429] and that pre-1990 stands unmatched to harvest records were "assumed to have been historically initiated by wildfire" [@kurz2024revised; @eccc2026nir, p. 430]. This study extracted the annual sectoral total and natural disturbance component [split into immediate wildfire emissions, post-wildfire emissions and removals, insects, and other disturbances, @eccc2026nir, p. 203] for Canada and British Columbia from 1990 to 2024. To construct the Tier 1 natural disturbance series, the analysis replaced NIR immediate wildfire and post-wildfire components with Tier 1 fire emissions and regrowth while retaining NIR insect and other disturbance estimates unchanged.
 
 ```{r}
 #| label: fig-inventory
@@ -1200,52 +1139,44 @@ ggplot2::ggplot(categories, ggplot2::aes(year, mt, colour = category)) +
 
 ## Disaggregation methods
 
-Four methods of disaggregating natural disturbance were applied to every year from 1990 to 2024 (@tbl-methods). Under each method, the year's net emissions were Canada's reported total plus the share of natural disturbance that the method counted. Each method was applied to Canada's natural disturbance component and to the Tier 1 estimate. No disaggregation counted all of it in every year. Stand disaggregation, the method of Canada's inventory, set apart each stand where natural disturbance killed over 20% of the biomass until it regrew to harvest age or former biomass [@eccc2026nir, p. 434]. It counted none of it, since the 2019 Refinement called it "good practice that subsequent removals are also disaggregated until the balance has been reached" [@ogle2019generic, p. 2.72]. The threshold rule took the form of Australia's test, classing a year as natural when it exceeded the baseline mean by two standard deviations [@bowman2023wildfire]. Here the test ran on the composite's burned area inside the managed forest. The rule counted none of the natural disturbance of such a year, including the regrowth of earlier disturbances, because Canada published the component as one value a year. Australia's inventory instead tracked the land of an excluded fire "until the time forest carbon has returned to its original state" [@bowman2023wildfire, p. 4].
+Four disaggregation methods were applied annually from 1990 to 2024 to both Canada's natural disturbance component and the Tier 1 series, adding each method's retained share of natural disturbances to Canada's reported total (@tbl-methods). Under no disaggregation, all natural disturbances were counted every year. Under stand disaggregation (Canada's NIR method), stands losing more than 20% of biomass are excluded until reaching harvest age or pre-disturbance biomass [@eccc2026nir, p. 434], resulting in zero natural disturbance emissions or removals counted in the total, consistent with the 2019 Refinement's guidance that it is "good practice that subsequent removals are also disaggregated until the balance has been reached" [@ogle2019generic, p. 2.72].
+
+The threshold rule, modeled on Australia's inventory [@bowman2023wildfire], excluded all natural disturbance emissions and removals in years when NBAC managed-forest burned area exceeded the baseline mean plus two standard deviations. Because Canada publishes its natural disturbance component as an annual aggregate rather than tracking individual excluded fires "until the time forest carbon has returned to its original state" as in Australia [@bowman2023wildfire, p. 4], excluded years omitted both current-year emissions and legacy regrowth from prior disturbances.
+
+The background level method from the 2013 Kyoto Protocol Supplement iteratively removes years exceeding the baseline mean plus twice the standard deviation (Equation 2.3.1) until no outliers remain, defining the final mean as the background level and twice the final standard deviation as the margin [@ipcc2014kp, pp. 2.49-2.50],
+
+$$SD = \sqrt{\frac{\sum_{i=1}^{N}\left(x_{i} - \bar{X}\right)^{2}}{N - 1}}, \quad \text{where} \quad \bar{X} = \frac{1}{N} \sum_{i=1}^{N} x_{i}$$
+
+with $x_{i}$ denoting the annual value in year $i$ across $N$ calibration years. Whereas the Supplement calibrated on annual natural disturbance emissions [@ipcc2014kp, p. 2.46], this study applied the test to NBAC managed-forest burned area. In outlier years exceeding the background plus margin, only the share of natural disturbances equal to the background area divided by that year's burned area was counted, whereas non-outlier years counted natural disturbances in full [@ipcc2014kp, p. 2.50]. Because the Supplement stipulates that "Any subsequent removals during the commitment period on the lands affected by natural disturbance shall also be excluded from accounting" [@ipcc2014kp, p. O.9], legacy removals from excluded years remained omitted.
+
+Both the threshold rule and background level were evaluated across three burned-area baselines ending in 2024 (@tbl-methods). These were `r baselines[1]` years, matching Australia's 2000 to 2012 period [@bowman2023wildfire, p. 4]; `r baselines[2]` years, satisfying the 2019 Refinement's sample size where a factor of two is "an approximation of Student's t value for data series with number of data >= 30" [@ogle2019generic, p. 2.77]; and `r baselines[3]` years, spanning the full 1972 to 2024 NBAC record. Under both rules, the retained annual share scaled fire, insect, and other natural disturbances combined.
 
 ```{r}
 #| label: tbl-methods
-#| tbl-cap: "Four methods of disaggregating natural disturbance and Canada's mean annual net emissions under each, 1990 to 2024 (Mt CO2e). SD, standard deviation; 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024."
+#| tbl-cap: "Four methods of disaggregating natural disturbance and Canada's mean annual net emissions under each, 1990 to 2024 (Mt CO~2~e yr^-1^). SD, standard deviation; 13 yrs, 2012 to 2024; 30 yrs, 1995 to 2024; 53 yrs, 1972 to 2024."
 readr::write_csv(methods_table, "03.outputs/TBL/tbl-methods.csv")
-fmt_tbl(methods_table, right = c("13yrs", "30yrs", "53yrs")) |>
+fmt_tbl(methods_table, right = c("13 yrs", "30 yrs", "53 yrs")) |>
   flextable::add_header_row(values = c("", "Mean net emissions (Mt CO2e a year)"), colwidths = c(5, 3)) |>
   flextable::align(align = "center", part = "header")
 ```
 
-The background level method of the 2013 Kyoto Protocol Supplement removed every year above the baseline mean plus twice the standard deviation of Equation 2.3.1. Both were recomputed until no such year remained [@ipcc2014kp, p. 2.49]. The final mean was the background level and twice the final standard deviation the margin [@ipcc2014kp, p. 2.49]. A year above the background level plus the margin counted only the background level, and every other year counted natural disturbance in full [@ipcc2014kp, p. 2.50]. On burned area, such a year counted the share of its natural disturbance equal to the background area over the year's burned area. The Supplement built its background level from the annual emissions of natural disturbances [@ipcc2014kp, p. 2.46]. The method here also kept the later removals on land of an excluded year. Under the Supplement, "Any subsequent removals during the commitment period on the lands affected by natural disturbance shall also be excluded from accounting" [@ipcc2014kp, p. O.9].
-
-::: {custom-style="IPCC Equation"}
-**EQUATION 2.3.1** [Calculation of the standard deviation for the annual emissions for the calibration period]{.smallcaps}
-
-$$SD = \sqrt{\sum_{i=1}^{N}\left(x_{i} - \bar{X}\right)^{2} \Big/ \left(N - 1\right)}$$
-
-Where\
-$x_{i}$ = the emission estimate for year $i$, $i$ = 1, 2…, $N$ where $N$ is the number of years in the calibration period for which emission estimates are available.\
-$\bar{X}$ = the arithmetic mean of all $x_{i}$, i.e. $\bar{X} = \sum_{i=1}^{N} x_{i} / N$.
-
-Reproduced from Chapter 2 of the 2013 Revised Supplementary Methods and Good Practice Guidance Arising from the Kyoto Protocol, page 2.49 [@ipcc2014kp].
-:::
-
-The threshold rule and the background level each ran on three baselines of burned area, all ending in 2024. The 13 year baseline had the length of Australia's 2000 to 2012 baseline [@bowman2023wildfire, p. 4]. The 30 year baseline met the 2019 Refinement's condition, whose factor of two was "an approximation of Student's t value for data series with number of data >= 30" [@ogle2019generic, p. 2.77]. The 53 year baseline was the whole composite, from 1972. Under both tests, the counted share applied to fire, insects and other natural disturbances together.
-
 ## Statistical comparisons
 
-Two baselines were kept apart. The disturbance baseline was the `r baselines[1]`, `r baselines[2]` or `r baselines[3]` years of burned area, ending in 2024, from which the threshold rule and the background level set their cutoff. The emissions baseline was the mean net emissions of the five years before a year, under the same method. ART TREES, a standard that credited governments for reducing emissions from deforestation and forest degradation, likewise measured each year against the mean of five historical years [@art2026trees3, pp. 13, 33]. Each year from 1995 to 2024 was compared with its emissions baseline. The years above it were counted and the amounts above it were summed. The spread of annual net emissions over 1990 to 2024 was reported as the standard deviation and as the coefficient of variation, the standard deviation divided by the mean. The 2019 Refinement gave the same coefficient for the time series of its worked example [@ogle2019generic, p. 2.78].
-
-Over 1990 to 2024, the Tier 1 fire year emissions were correlated with Canada's immediate wildfire emissions, and the two estimates were compared by paired *t* tests. Each method's annual net emissions were compared with those of stand disaggregation by a paired *t* test across the 35 years. Under the background level, the 13 and 53 year baselines were compared in the same way. No *p* value was adjusted for the number of comparisons. The analysis was run in R `r as.character(getRversion())`.
+This study distinguished two baselines, the disturbance baseline (`r baselines[1]`, `r baselines[2]`, or `r baselines[3]` years of burned area ending in 2024 used to set disaggregation cutoffs) and the emissions baseline, defined as the rolling mean net emissions of the preceding five years under the same disaggregation method, analogous to the five-year historical crediting baseline in ART TREES [@art2026trees3, pp. 13, 33]. For 1995 to 2024, the analysis counted the number of years exceeding each emissions baseline and summed the cumulative excess emissions. Interannual variability over 1990 to 2024 was quantified using the standard deviation and coefficient of variation (SD divided by the mean), following the 2019 Refinement [@ogle2019generic, p. 2.78]. Across the 35-year period (1990 to 2024), the analysis evaluated agreement between Tier 1 fire-year emissions and NIR immediate wildfire emissions using Pearson correlation and paired *t*-tests, and used unadjusted paired *t*-tests to compare each disaggregation method against stand disaggregation as well as the `r baselines[1]`- and `r baselines[3]`-year baselines under the background level. All analyses were performed in R 4.4.1.
 
 # Results
 
 ## Tier 1 estimate
 
-From 1990 to 2024, the composite held `r num(sum(nbac_90$ha) / 1e6)` Mha of burned area inside the managed forest. It held `r num(nbac_90$ha[nbac_90$year == 2023] / 1e6, 2)` Mha in 2023, against the 7.9 Mha Canada's report recorded for that year [@eccc2026nir, p. 195]. The Landsat build mapped `r format(sum(landsat_table[["Fires mapped"]]), big.mark = ",")` of `r format(sum(landsat_table[["Fires mapped"]] + landsat_table[["Fires not mapped"]]), big.mark = ",")` agency fires and found `r sprintf("%.3f", sum(landsat_ratio$landsat) / sum(landsat_ratio$nbac))` of the composite's area over 1985 to 2024 (Tab. S2 in Supplementary material).
+From 1990 to 2024, the NBAC contained `r num(sum(nbac_90$ha) / 1e6)` Mha of burned area inside the managed forest, including `r num(nbac_90$ha[nbac_90$year == 2023] / 1e6, 2)` Mha in 2023 compared with 7.9 Mha recorded in Canada's NIR [@eccc2026nir, p. 195]. Over 1985 to 2024, the Landsat verification check mapped `r format(sum(landsat_table[["Fires mapped"]]), big.mark = ",")` of `r format(sum(landsat_table[["Fires mapped"]] + landsat_table[["Fires not mapped"]]), big.mark = ",")` agency fires and accounted for `r sprintf("%.3f", sum(landsat_ratio$landsat) / sum(landsat_ratio$nbac))` of NBAC burned area (Tab. S2 in Supplementary Material).
 
-Over 1990 to 2024, the Tier 1 fire year emissions averaged `r msd(fire_year(nbac_90))` (@fig-lines). Canada's immediate wildfire emissions averaged `r msd(canada_90$immediate)`. The two moved together, with a Pearson correlation of `r sprintf("%.3f", nbac_fire_r$estimate)` `r fmt_paired(nbac_fire_r)`. Without 2023, the correlation was `r sprintf("%.3f", nbac_fire_r_rest$estimate)` `r fmt_paired(nbac_fire_r_rest)`. Tier 1 fire year emissions rose `r num(stats::coef(nbac_fire_fit)[["canada"]], 2)` Mt for each Mt of Canada's, 95% CI [`r num(stats::confint(nbac_fire_fit)["canada", 1], 2)`, `r num(stats::confint(nbac_fire_fit)["canada", 2], 2)`]. They averaged `r num(nbac_fire_test$estimate)` Mt a year higher, 95% CI [`r num(nbac_fire_test$conf.int[1])`, `r num(nbac_fire_test$conf.int[2])`] `r fmt_paired(nbac_fire_test)`. Of the Tier 1 mean, fuel burned gave `r num(mean(nbac_90$immediate))` Mt CO~2~e a year and trees killed and not burned `r num(mean(nbac_90$killed))` Mt. Peat gave `r num(peat_shares[["NBAC"]])`% of the Tier 1 fuel burned. Canada's report did not state whether its immediate wildfire emissions included peat. For peatlands disturbed by resource extraction, it stated that "Forested peatlands meeting Forest Land category definition are considered upland" [@eccc2026nir, p. 473]. @bona2020canadian [p. 2] had written that "the CBM-CFS3 does not account for peatlands". The peat share of the Tier 1 estimate therefore had no stated counterpart in Canada's inventory.
+Over 1990 to 2024, Tier 1 fire-year emissions averaged `r m1(fire_year(nbac_90))` Mt CO~2~e yr^-1^ (`r sd_ci(fire_year(nbac_90))`; @fig-lines), compared with `r m1(canada_90$immediate)` Mt CO~2~e yr^-1^ (`r sd_ci(canada_90$immediate)`) for Canada's immediate wildfire emissions. The two series correlated strongly across all years (*r* = `r sprintf("%.3f", nbac_fire_r$estimate)`, `r tp(nbac_fire_r)`) and when excluding 2023 (*r* = `r sprintf("%.3f", nbac_fire_r_rest$estimate)`, `r tp(nbac_fire_r_rest)`). Tier 1 fire-year emissions increased by `r num(stats::coef(nbac_fire_fit)[["canada"]], 2)` Mt per Mt of Canada's immediate emissions (95% CI [`r num(stats::confint(nbac_fire_fit)["canada", 1], 2)`, `r num(stats::confint(nbac_fire_fit)["canada", 2], 2)`]) and averaged `r num(nbac_fire_test$estimate)` Mt yr^-1^ higher (`r ci_of(nbac_fire_test)`, `r tp(nbac_fire_test)`). Within the Tier 1 mean, fuel combustion accounted for `r num(mean(nbac_90$immediate))` Mt CO~2~e yr^-1^ and unburned killed trees for `r num(mean(nbac_90$killed))` Mt CO~2~e yr^-1^, with peat contributing `r num(peat_shares[["NBAC"]])`% of combusted fuel. Canada's NIR does not specify whether immediate wildfire emissions include peat, stating for resource-extraction disturbances that "Forested peatlands meeting Forest Land category definition are considered upland" [@eccc2026nir, p. 473], while @bona2020canadian [p. 2] noted that "the CBM-CFS3 does not account for peatlands"; the Tier 1 peat component therefore had no stated counterpart in Canada's inventory.
 
-Tier 1 regrowth removed `r num(-mean(nbac_90$post_fire))` Mt CO~2~ a year, against a net `r num(-mean(canada_90$post_fire))` Mt removed by Canada's post-wildfire flux. In 1990, Tier 1 regrowth removed `r num(-nbac_90$post_fire[nbac_90$year == 1990])` Mt and Canada's flux `r num(-canada_90$post_fire[canada_90$year == 1990])` Mt. Canada's natural disturbance component then already held `r format(round(cbm$area_kha[cbm$year == 1990] / 1e3), big.mark = ",")` Mha [@eccc2026nir, p. 203]. In 2024, Tier 1 regrowth removed `r num(-nbac_90$post_fire[nbac_90$year == 2024])` Mt, while Canada's flux emitted `r num(canada_90$post_fire[canada_90$year == 2024])` Mt from "the long-term effect of wildfires on dead and soil organic matter" [@eccc2026nir, p. 203]. After the fire year, the Tier 1 emissions and removals averaged `r num(nbac_after_test$estimate)` Mt a year above Canada's, 95% CI [`r num(nbac_after_test$conf.int[1])`, `r num(nbac_after_test$conf.int[2])`] `r fmt_paired(nbac_after_test)`. The Tier 1 estimate of natural disturbance averaged `r msd(nbac_90$line)`. Canada's component averaged `r msd(canada_90$line)`. The Tier 1 estimate was higher by `r num(nbac_line_test$estimate)` Mt CO~2~e a year, 95% CI [`r num(nbac_line_test$conf.int[1])`, `r num(nbac_line_test$conf.int[2])`] `r fmt_paired(nbac_line_test)`. It averaged `r num(line_gap(nbac_90, canada_90, 1990:2016))` Mt above over 1990 to 2016 and `r num(-line_gap(nbac_90, canada_90, 2017:2024))` Mt below over 2017 to 2024.
+After the fire year, Tier 1 regrowth removed `r num(-mean(nbac_90$post_fire))` Mt CO~2~ yr^-1^ on average, compared with net removals of `r num(-mean(canada_90$post_fire))` Mt CO~2~ yr^-1^ in Canada's post-wildfire flux. In 1990, Tier 1 regrowth removed `r num(-nbac_90$post_fire[nbac_90$year == 1990])` Mt CO~2~ against `r num(-canada_90$post_fire[canada_90$year == 1990])` Mt CO~2~ removed by Canada's post-wildfire flux, when Canada's natural disturbance component already encompassed `r format(round(cbm$area_kha[cbm$year == 1990] / 1e3), big.mark = ",")` Mha [@eccc2026nir, p. 203]. By 2024, Tier 1 regrowth removed `r num(-nbac_90$post_fire[nbac_90$year == 2024])` Mt CO~2~, whereas Canada's post-wildfire flux became a net source of `r num(canada_90$post_fire[canada_90$year == 2024])` Mt CO~2~ from "the long-term effect of wildfires on dead and soil organic matter" [@eccc2026nir, p. 203]. Across 1990 to 2024, post-fire Tier 1 emissions and removals averaged `r num(nbac_after_test$estimate)` Mt CO~2~ yr^-1^ higher than Canada's post-wildfire flux (`r ci_of(nbac_after_test)`, `r tp(nbac_after_test)`). Combining all components, the Tier 1 natural disturbance estimate averaged `r m1(nbac_90$line)` Mt CO~2~e yr^-1^ (`r sd_ci(nbac_90$line)`), exceeding Canada's natural disturbance component (`r m1(canada_90$line)` Mt CO~2~e yr^-1^, `r sd_ci(canada_90$line)`) by `r num(nbac_line_test$estimate)` Mt CO~2~e yr^-1^ (`r ci_of(nbac_line_test)`, `r tp(nbac_line_test)`), averaging `r num(line_gap(nbac_90, canada_90, 1990:2016))` Mt CO~2~e yr^-1^ higher from 1990 to 2016 and `r num(-line_gap(nbac_90, canada_90, 2017:2024))` Mt CO~2~e yr^-1^ lower from 2017 to 2024.
 
 ```{r}
 #| label: fig-lines
-#| fig-cap: "Natural disturbance in Canada's inventory and in the Tier 1 estimate, 1972 to 2024. (a) Fuel burned. (b) Trees killed and not burned. (c) After-fire emissions and removals. (d) Natural disturbance, each with Canada's insect and other disturbances. CBM-CFS3, Carbon Budget Model of the Canadian Forest Sector."
+#| fig-cap: "Natural disturbance in Canada's inventory and in the Tier 1 estimate, 1972 to 2024. (a) Fuel burned; (b) trees killed and not burned; (c) post-fire emissions and removals; and (d) total natural disturbance, each combined with Canada's insect and other disturbances. CBM-CFS3, Carbon Budget Model of the Canadian Forest Sector."
 #| fig-width: 7.1
 #| fig-height: 8
 #| dev: [png, pdf]
@@ -1268,12 +1199,12 @@ ggplot2::ggplot(lines_compared, ggplot2::aes(year, mt, colour = estimate)) +
 
 ```{r}
 #| label: tbl-zones
-#| tbl-cap: "Tier 1 fire estimate for Canada's managed forest by ecological zone, 2023, with mean burned area for 1990 to 2024. Uncertainty, Approach 1 half width of the 95% interval for carbon dioxide."
+#| tbl-cap: "Tier 1 fire estimate for Canada's managed forest by ecological zone in 2023, with mean annual burned area for 1990 to 2024. Uncertainty denotes the Approach 1 half-width of the 95% confidence interval for CO~2~."
 readr::write_csv(zones_table, "03.outputs/TBL/tbl-zones.csv")
 fmt_tbl(zones_table, right = names(zones_table)[-1])
 ```
 
-In 2023, the composite placed `r sprintf("%.1f", sum(zone_2023$ha) / 1e6)` Mha of fire in the ecological zones of the managed forest, `r round(boreal_share_2023)`% in the three boreal zones (@tbl-zones). Equation 2.27 gave `r format(round(sum(zone_2023$co2_mt)), big.mark = ",")` Mt of carbon dioxide [@ipcc2006guidelines, pp. 2.42-2.47]. The boreal wildfire row's standard error of 48.4 on a mean of 52.8 tonnes per hectare gave the national total an uncertainty of `r round(100 * u_2023)`%. The total's 95% interval therefore contained zero.
+In 2023, NBAC mapped `r sprintf("%.1f", sum(zone_2023$ha) / 1e6)` Mha of wildfire across managed-forest ecological zones, `r round(boreal_share_2023)`% of which occurred in the three boreal zones (@tbl-zones). Equation 2.27 yielded `r format(round(sum(zone_2023$co2_mt)), big.mark = ",")` Mt CO~2~ [@ipcc2006guidelines, pp. 2.42-2.47], while the boreal wildfire standard error of 48.4 on a mean of 52.8 t ha^-1^ produced a national uncertainty of `r round(100 * u_2023)`%, so the 95% confidence interval spanned zero.
 
 ```{r}
 #| label: fig-cause
@@ -1291,12 +1222,12 @@ ggplot2::ggplot(cause_year, ggplot2::aes(year, mha, fill = cause)) +
 
 ```{r}
 #| label: tbl-strata
-#| tbl-cap: "Tier 1 fire estimate for 2023 by stratum, Canada and British Columbia (BC)."
+#| tbl-cap: "Tier 1 fire estimate for 2023 by stratum for Canada and British Columbia (BC)."
 readr::write_csv(strata_table, "03.outputs/TBL/tbl-strata.csv")
 fmt_tbl(strata_table, right = names(strata_table)[-(1:2)])
 ```
 
-Of the area burned in 2023, `r round(natural_share_2023)`% was recorded as natural in cause and `r round(human_share_2023)`% as human (@tbl-strata). Between 1990 and 2024, the natural share was `r round(natural_share_all)`% and no year fell below `r round(min(dplyr::summarise(dplyr::filter(cause_year, region == "Canada"), share = 100 * sum(mha[cause == "Natural"]) / sum(mha), .by = year)$share))`% (Fig. S1 in Supplementary material). Fires on organic soil covered `r round(organic_share_2023)`% of the area burned in Canada and `r round(bc_organic_share_2023)`% in British Columbia. The peat term added `r format(round(peat_2023), big.mark = ",")` Mt of carbon dioxide equivalent to the vegetation term's `r format(round(veg_2023), big.mark = ",")` Mt in Canada, and `r round(bc_peat_2023)` Mt to `r round(bc_veg_2023)` Mt in the province.
+Natural ignitions accounted for `r round(natural_share_2023)`% of burned area in 2023 and human ignitions for `r round(human_share_2023)`% (@tbl-strata), compared with an `r round(natural_share_all)`% natural share across 1990 to 2024 that never fell below `r round(min(dplyr::summarise(dplyr::filter(cause_year, region == "Canada"), share = 100 * sum(mha[cause == "Natural"]) / sum(mha), .by = year)$share))`% in any year (Fig. S1 in Supplementary Material). Fires on organic soils represented `r round(organic_share_2023)`% of burned area in Canada and `r round(bc_organic_share_2023)`% in British Columbia, adding `r format(round(peat_2023), big.mark = ",")` Mt CO~2~e to Canada's `r format(round(veg_2023), big.mark = ",")` Mt CO~2~e vegetation term and `r round(bc_peat_2023)` Mt CO~2~e to British Columbia's `r round(bc_veg_2023)` Mt CO~2~e vegetation term.
 
 ```{r}
 #| label: or-tier2
@@ -1305,7 +1236,7 @@ readr::write_csv(tier2_table, "03.outputs/TBL/tbl-tier2.csv")
 fmt_tbl(tier2_table)
 ```
 
-The national layers split land that the defaults treated as one class (Tab. S3 in Supplementary material). Where the IPCC biomass consumption table gave Canada's forest two rows [@ipcc2006guidelines, p. 2.45], the 2026 fuel type map gave conifer `r sprintf("%.0f", fbp_mha(fbp_labels[1]))` Mha, mixedwood `r sprintf("%.0f", fbp_mha(fbp_labels[2]))` Mha and deciduous `r sprintf("%.0f", fbp_mha(fbp_labels[3]))` Mha [@cfs2026fbp]. The national peatland map showed `r sprintf("%.0f", cfs_peat_mha)` Mha of bog and fen, against `r sprintf("%.0f", ipcc_organic_mha)` Mha of organic soil in the IPCC raster, and only `r sprintf("%.0f", both_peat_mha)` Mha was organic in both [@webster2018spatially; @batjes2010ipcc]. The 2023 fires therefore fell `r round(cfs_peat_share_2023)`% on the peatland map against `r round(organic_share_2023)`% on the default raster. For 2023, the estimates generated by the FAOSTAT algorithm gave Canada's forest fires `r format(round(co2_2023), big.mark = ",")` Mt of carbon dioxide, against the Tier 1 estimate's `r format(round(sum(zone_2023$co2_mt)), big.mark = ",")` Mt (Tab. S4 in Supplementary material).
+Higher-tier national datasets subdivided land classes grouped together by Tier 1 defaults (Tab. S3 in Supplementary Material). Whereas the IPCC biomass consumption table assigns two forest rows to Canada [@ipcc2006guidelines, p. 2.45], the 2026 Fire Behaviour Prediction System map partitioned forest fuels into `r sprintf("%.0f", fbp_mha(fbp_labels[1]))` Mha of conifer, `r sprintf("%.0f", fbp_mha(fbp_labels[2]))` Mha of mixedwood, and `r sprintf("%.0f", fbp_mha(fbp_labels[3]))` Mha of deciduous forest [@cfs2026fbp]. Similarly, the national peatland map identified `r sprintf("%.0f", cfs_peat_mha)` Mha of bog and fen versus `r sprintf("%.0f", ipcc_organic_mha)` Mha of organic soil in the IPCC raster, with only `r sprintf("%.0f", both_peat_mha)` Mha overlapping [@webster2018spatially; @batjes2010ipcc], placing `r round(cfs_peat_share_2023)`% of 2023 burned area on national peatlands compared with `r round(organic_share_2023)`% on the IPCC raster. For 2023, the automated FAOSTAT algorithm estimated `r format(round(co2_2023), big.mark = ",")` Mt CO~2~ from Canadian forest fires, compared with `r format(round(sum(zone_2023$co2_mt)), big.mark = ",")` Mt CO~2~ at Tier 1 (Tab. S4 in Supplementary Material).
 
 ```{r}
 #| label: or-coefficients
@@ -1342,11 +1273,11 @@ fmt_tbl(landsat_table)
 
 ## Four methods
 
-Between 1990 and 2024, Canada's reported net emissions, under stand disaggregation, averaged `r msd(national$human)` (@fig-accounts). With no disaggregation, Canada's own numbers averaged `r msd(national$net)`. The standard deviation was `r round(stats::sd(national$net) / stats::sd(national$human), 1)` times that of the reported total. With no disaggregation, the Tier 1 estimate averaged `r msd(net_of("NBAC", "none", 13))`. It was above the reported total by `r fmt_diff(versus("NBAC", "none", 13))`. Under the threshold rule, it averaged `r msd(net_of("NBAC", "threshold", 13))`. It was above the reported total by `r fmt_diff(versus("NBAC", "threshold", 13))`. Under the background level on a 13 year baseline, it averaged `r msd(net_of("NBAC", "background", 13))`. It was above the reported total by `r fmt_diff(versus("NBAC", "background", 13))`.
+From 1990 to 2024, Canada's reported net emissions under stand disaggregation averaged `r m1(national$human)` Mt CO~2~e yr^-1^ (`r sd_ci(national$human)`; @fig-accounts, @tbl-measures), whereas including all natural disturbances in the inventory data raised the mean to `r m1(national$net)` Mt CO~2~e yr^-1^ (`r sd_ci(national$net)`) and increased the standard deviation `r round(stats::sd(national$net) / stats::sd(national$human), 1)`-fold. On the Tier 1 series, mean net emissions exceeded the reported total by `r num(versus("NBAC", "none", 13)$estimate)` Mt CO~2~e yr^-1^ with no disaggregation (`r m1(net_of("NBAC", "none", 13))` Mt CO~2~e yr^-1^, `r sd_ci(net_of("NBAC", "none", 13))`; difference `r ci_of(versus("NBAC", "none", 13))`, `r tp(versus("NBAC", "none", 13))`), by `r num(versus("NBAC", "threshold", 13)$estimate)` Mt CO~2~e yr^-1^ under the threshold rule (`r m1(net_of("NBAC", "threshold", 13))` Mt CO~2~e yr^-1^, `r sd_ci(net_of("NBAC", "threshold", 13))`; difference `r ci_of(versus("NBAC", "threshold", 13))`, `r tp(versus("NBAC", "threshold", 13))`), and by `r num(versus("NBAC", "background", 13)$estimate)` Mt CO~2~e yr^-1^ under the `r baselines[1]`-year background level (`r m1(net_of("NBAC", "background", 13))` Mt CO~2~e yr^-1^, `r sd_ci(net_of("NBAC", "background", 13))`; difference `r ci_of(versus("NBAC", "background", 13))`, `r tp(versus("NBAC", "background", 13))`).
 
 ```{r}
 #| label: fig-accounts
-#| fig-cap: "Net emissions of the land use sector by inventory category, Canada and British Columbia, 1990 to 2024. Lines, the sector total under stand disaggregation, as reported, and under no disaggregation."
+#| fig-cap: "Net emissions of the land-use sector by inventory category for Canada and British Columbia, 1990 to 2024. Lines show the sector total under stand disaggregation (as reported) and under no disaggregation."
 #| fig-width: 7.1
 #| fig-height: 8
 #| dev: [png, pdf]
@@ -1373,24 +1304,24 @@ ggplot2::ggplot() +
   ggplot2::guides(colour = ggplot2::guide_legend(order = 1, nrow = 1), fill = ggplot2::guide_legend(order = 2, nrow = 2))
 ```
 
-In 2023, the reported total was `r num(national$human[national$year == 2023])` Mt CO~2~e (@tbl-yearly). No disaggregation gave `r num(national$net[national$year == 2023])` Mt on Canada's numbers and `r format(round(net_of("NBAC", "none", 13, 2023), 1), big.mark = ",", nsmall = 1)` Mt on the Tier 1 estimate. The threshold rule gave `r num(net_of("NBAC", "threshold", 13, 2023))` Mt, because it counted none of that year's natural disturbance. The background level gave `r num(net_of("NBAC", "background", 13, 2023))`, `r num(net_of("NBAC", "background", 30, 2023))` and `r num(net_of("NBAC", "background", 53, 2023))` Mt on the 13, 30 and 53 year baselines. British Columbia's reported total averaged `r msd(province$human)`. With no disaggregation, it averaged `r msd(province$net)`.
+In 2023, Canada's reported total of `r num(national$human[national$year == 2023])` Mt CO~2~e rose under no disaggregation to `r num(national$net[national$year == 2023])` Mt CO~2~e on inventory data and `r format(round(net_of("NBAC", "none", 13, 2023), 1), big.mark = ",", nsmall = 1)` Mt CO~2~e on Tier 1 estimates, whereas the threshold rule retained `r num(net_of("NBAC", "threshold", 13, 2023))` Mt CO~2~e and the background level ranged from `r num(net_of("NBAC", "background", 53, 2023))` to `r num(net_of("NBAC", "background", 13, 2023))` Mt CO~2~e across baselines (@tbl-yearly). Provincially, British Columbia's 1990 to 2024 reported total averaged `r m1(province$human)` Mt CO~2~e yr^-1^ (`r sd_ci(province$human)`) versus `r m1(province$net)` Mt CO~2~e yr^-1^ (`r sd_ci(province$net)`) without disaggregation.
 
 ```{r}
 #| label: tbl-yearly
-#| tbl-cap: "Canada's annual net emissions under four methods of disaggregating natural disturbance, 1990 to 2024 (Mt CO2e). 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024."
+#| tbl-cap: "Canada's annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada's reported total under stand disaggregation), 1990 to 2024 (Mt CO~2~e). 13 yrs, baseline of 2012 to 2024; 30 yrs, 1995 to 2024; 53 yrs, 1972 to 2024."
 readr::write_csv(yearly_table, "03.outputs/TBL/tbl-yearly.csv")
 fmt_tbl(yearly_table, right = names(yearly_table)[-1]) |>
   flextable::add_header_row(values = c("", "Background level"), colwidths = c(4, 3)) |>
   flextable::align(align = "center", part = "header")
 ```
 
-From 1990 to 2024, the standard deviation of annual net emissions was `r num(ms("NBAC", "none", 13, "sd"))` Mt CO~2~e with no disaggregation and `r num(ms("Canada", "canada", 13, "sd"))` Mt under stand disaggregation (@tbl-measures). The threshold rule gave `r num(ms("NBAC", "threshold", 13, "sd"))` Mt on every disturbance baseline. The background level gave `r num(ms("NBAC", "background", 13, "sd"))`, `r num(ms("NBAC", "background", 30, "sd"))` and `r num(ms("NBAC", "background", 53, "sd"))` Mt on the 13, 30 and 53 year disturbance baselines. The coefficient of variation fell from `r num(ms("NBAC", "none", 13, "cv"), 2)` with no disaggregation to `r num(ms("NBAC", "background", 53, "cv"), 2)` under the background level on 53 years, below the `r num(ms("Canada", "canada", 13, "cv"), 2)` of stand disaggregation.
+Across 1990 to 2024, interannual standard deviation dropped from `r num(ms("NBAC", "none", 13, "sd"))` Mt CO~2~e without disaggregation to `r num(ms("NBAC", "threshold", 13, "sd"))` Mt CO~2~e under the threshold rule and `r num(ms("NBAC", "background", 53, "sd"))` to `r num(ms("NBAC", "background", 13, "sd"))` Mt CO~2~e across background-level baselines, lowering the coefficient of variation from `r num(ms("NBAC", "none", 13, "cv"), 2)` to `r num(ms("NBAC", "background", 53, "cv"), 2)` under the background level on the `r baselines[3]`-year baseline, below stand disaggregation's `r num(ms("Canada", "canada", 13, "cv"), 2)` (@tbl-measures).
 
-From 1995 to 2024, net emissions exceeded the emissions baseline in `r ms("NBAC", "none", 13, "above")` of `r ms("NBAC", "none", 13, "of")` years with no disaggregation and in `r ms("Canada", "canada", 13, "above")` under stand disaggregation. The threshold rule gave `r ms("NBAC", "threshold", 13, "above")` years, and the background level `r ms("NBAC", "background", 13, "above")`, `r ms("NBAC", "background", 30, "above")` and `r ms("NBAC", "background", 53, "above")` on the three disturbance baselines. The amounts above the emissions baseline differed more than the counts did. They summed to `r format(round(ms("NBAC", "none", 13, "over")), big.mark = ",")` Mt with no disaggregation, `r format(round(ms("NBAC", "threshold", 13, "over")), big.mark = ",")` Mt under the threshold rule and `r round(ms("Canada", "canada", 13, "over"))` Mt under stand disaggregation. Under the background level, they fell from `r format(round(ms("NBAC", "background", 13, "over")), big.mark = ",")` Mt on the 13 year disturbance baseline to `r round(ms("NBAC", "background", 30, "over"))` Mt on 30 years and `r round(ms("NBAC", "background", 53, "over"))` Mt on 53.
+From 1995 to 2024, methods differed far more in cumulative excess emissions above the five-year emissions baseline than in exceedance frequency (`r ms("Canada", "canada", 13, "above")` to `r ms("NBAC", "none", 13, "above")` of `r ms("NBAC", "none", 13, "of")` years). Cumulative excess was `r format(round(ms("NBAC", "none", 13, "over")), big.mark = ",")` Mt CO~2~e without disaggregation and `r format(round(ms("NBAC", "threshold", 13, "over")), big.mark = ",")` Mt CO~2~e under the threshold rule, against `r round(ms("NBAC", "background", 53, "over"))` to `r format(round(ms("NBAC", "background", 13, "over")), big.mark = ",")` Mt CO~2~e across background-level baselines and `r round(ms("Canada", "canada", 13, "over"))` Mt CO~2~e under stand disaggregation (@tbl-measures).
 
 ```{r}
 #| label: tbl-measures
-#| tbl-cap: "Spread of Canada's annual net emissions under four methods of disaggregating natural disturbance, and years above the emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, the years of burned area to 2024 behind each test; emissions baseline, mean net emissions of the five years before each year from 1995 to 2024."
+#| tbl-cap: "Spread of Canada's annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada's reported total under stand disaggregation) and exceedances above the five-year emissions baseline, 1990 to 2024 (Mt CO~2~e). Disturbance baseline, burned-area record length ending in 2024 behind each test; emissions baseline, rolling mean net emissions of the preceding five years from 1995 to 2024."
 readr::write_csv(measures_table, "03.outputs/TBL/tbl-measures.csv")
 fmt_tbl(measures_table, right = names(measures_table)[-(1:2)]) |>
   flextable::merge_v(j = "Measure") |>
@@ -1399,11 +1330,11 @@ fmt_tbl(measures_table, right = names(measures_table)[-(1:2)]) |>
 
 ## Baseline extent
 
-The length of the baseline changed the net emissions only under the background level (@tbl-methods, @fig-baselines). Under the threshold rule, a year was extreme above `r num(bs("threshold", 13, "above"), 2)`, `r num(bs("threshold", 30, "above"), 2)` and `r num(bs("threshold", 53, "above"), 2)` Mha on the 13, 30 and 53 year baselines. Only 2023, with `r num(burned$ha[burned$year == 2023] / 1e6, 2)` Mha burned, passed each. Under the background level, the mean burned area of the remaining years fell from `r num(bs("background", 13, "level"), 2)` Mha on 13 years to `r num(bs("background", 30, "level"), 2)` Mha on 30 and `r num(bs("background", 53, "level"), 2)` Mha on 53. A year was then extreme above `r num(bs("background", 13, "above"), 2)`, `r num(bs("background", 30, "above"), 2)` and `r num(bs("background", 53, "above"), 2)` Mha, which `r in_words[length(extreme_of("background", 13))]`, `r in_words[length(extreme_of("background", 30))]` and `r in_words[length(extreme_of("background", 53))]` years of 1990 to 2024 passed. Of the natural disturbance of 2023, the three baselines counted `r num(counted_2023(13))`%, `r num(counted_2023(30))`% and `r num(counted_2023(53))`%. Mean annual net emissions were `r num(mm("NBAC", "background", 13))` Mt CO~2~e (*SD* = `r num(mm("NBAC", "background", 13, "sd"))`) on 13 years, `r num(mm("NBAC", "background", 30))` Mt (*SD* = `r num(mm("NBAC", "background", 30, "sd"))`) on 30 and `r num(mm("NBAC", "background", 53))` Mt (*SD* = `r num(mm("NBAC", "background", 53, "sd"))`) on 53. The 13 year mean was above the 53 year mean by `r fmt_diff(versus("NBAC", "background", 13, "NBAC", "background", 53))`.
+Baseline length altered annual net emissions only under the background level (@tbl-methods, @fig-baselines). Under the threshold rule, outlier cutoffs of `r num(bs("threshold", 13, "above"), 2)`, `r num(bs("threshold", 30, "above"), 2)`, and `r num(bs("threshold", 53, "above"), 2)` Mha on the `r baselines[1]`-, `r baselines[2]`-, and `r baselines[3]`-year baselines excluded only `r extreme_of("threshold", 13)` (`r num(burned$ha[burned$year == 2023] / 1e6, 2)` Mha burned) in every case. Under the background level, iterative outlier removal reduced the remaining-year mean burned area from `r num(bs("background", 13, "level"), 2)` Mha on `r baselines[1]` years to `r num(bs("background", 30, "level"), 2)` Mha on `r baselines[2]` years and `r num(bs("background", 53, "level"), 2)` Mha on `r baselines[3]` years, lowering cutoffs to `r num(bs("background", 13, "above"), 2)`, `r num(bs("background", 30, "above"), 2)`, and `r num(bs("background", 53, "above"), 2)` Mha and excluding `r length(extreme_of("background", 13))` to `r length(extreme_of("background", 53))` years between 1990 and 2024 (@tbl-measures). Consequently, the three baselines retained `r num(counted_2023(13))`%, `r num(counted_2023(30))`%, and `r num(counted_2023(53))`% of 2023 natural disturbances, lowering mean annual net emissions from `r num(mm("NBAC", "background", 13))` Mt CO~2~e (*SD* = `r num(mm("NBAC", "background", 13, "sd"))`) on `r baselines[1]` years to `r num(mm("NBAC", "background", 53))` Mt CO~2~e (*SD* = `r num(mm("NBAC", "background", 53, "sd"))`) on `r baselines[3]` years, a difference of `r num(versus("NBAC", "background", 13, "NBAC", "background", 53)$estimate)` Mt CO~2~e yr^-1^ (`r ci_of(versus("NBAC", "background", 13, "NBAC", "background", 53))`, `r tp(versus("NBAC", "background", 13, "NBAC", "background", 53))`).
 
 ```{r}
 #| label: fig-baselines
-#| fig-cap: "Burned area and annual net emissions on disturbance baselines of 13, 30 and 53 years, Canada. (a) Burned area, 1972 to 2024. Bands, one and two SD each side of the background level. Dashed lines, each test's mean + 2 × SD. Red points, years above the background level's mean + 2 × SD, filled from 1990. (b) Net emissions under the four methods, 1990 to 2024, with their means. SD, standard deviation."
+#| fig-cap: "Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test's mean + 2 × SD cutoff, and red points marking years above the background level's mean + 2 × SD (filled from 1990); and (b) net emissions and period means under the four methods from 1990 to 2024. SD, standard deviation."
 #| fig-width: 7.1
 #| fig-height: 7.6
 #| dev: [png, pdf]
@@ -1503,7 +1434,7 @@ SM conceived the study, assembled the data, wrote the code, ran the analysis and
 
 Each file included its caption in full.
 
-**Tab. S1** Tab_S1.pdf, PDF. Tier 1 defaults of the 2006 Guidelines matched to Canada's ecological zones.
+**Tab. S1** Tab_S1.xlsx, XLSX. Tier 1 defaults of the 2006 Guidelines matched to Canada's ecological zones.
 
 **Tab. S2** Tab_S2.xlsx, XLSX. Burned area inside the managed forest map from the Landsat check and from the National Burned Area Composite, 1985 to 2024.
 

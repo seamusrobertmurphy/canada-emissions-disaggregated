@@ -8,43 +8,28 @@ Escalating wildfire emissions worldwide are complicating national climate target
 
 ![Fig. 1](03.outputs/PNG/fig-zones.png)
 
-*Fig. 1 The global default layers of the Tier 1 fire estimate beside the national datasets of the higher tiers, four maps on one scale in EPSG:3978. (a) The ecological zones of FAO 2010, the default stratification of the IPCC biomass consumption table (IPCC 2006 pp. 2.45–2.46). (b) The fuel types of the Fire Behaviour Prediction System, 2026 release, grouped by fuel. (c) The IPCC default soil classes. (d) The peatland map of the Canadian Forest Service, bog and fen by canopy. Map lines delineate study areas and do not necessarily depict accepted national boundaries.*
+*Fig. 1 Global default layers of the Tier 1 fire estimate beside national datasets of higher tiers, mapped at one scale in EPSG:3978. (a) FAO 2010 ecological zones used to stratify IPCC biomass consumption defaults (IPCC 2006 pp. 2.45–2.46); (b) Fire Behaviour Prediction System fuel types (2026 release) grouped by fuel category; (c) IPCC default soil classes; and (d) Canadian Forest Service peatland map showing bog and fen by canopy.*
 
-*Tab. 1 Rows of the 2006 IPCC Guidelines for Canada’s vegetation, with biomass consumption as mean and standard error and the combustion factor as mean and standard deviation (IPCC 2006 pp. 2.45–2.49). The emission factor row is the row of the IPCC emission factor table each vegetation type took (IPCC 2006 p. 2.47). The organic soil rows are those of the 2013 Wetlands Supplement, as mean and 95% interval (Hiraishi et al. 2014 pp. 2.40–2.41). The Supplement gave emission factors of 362 ± 41 g of carbon dioxide carbon and 9 ± 4 g of methane per kilogram. A blank is a value the table did not print.*
+*Tab. 1 Default parameters from the 2006 IPCC Guidelines (IPCC 2006 pp. 2.45–2.49) and 2013 Wetlands Supplement (Hiraishi et al. 2014 pp. 2.40–2.41) applied in the Tier 1 wildfire model for Canada’s managed forests. Biomass consumption is reported as mean (SE) for 2006 IPCC rows and mean (95% CI) for the organic soil row; combustion factor is reported as mean (SD). Wetlands Supplement emission factors are 362 ± 41 g CO2-C kg-1 and 9 ± 4 g CH4 kg-1. Additional IPCC defaults for specific fire types (crown, surface, post-logging slash burn, land clearing, and all-fire averages), non-forest vegetation (shrublands, savanna grasslands, tundra, and 2006 peatland), and drained organic soils are provided in Tab. S1 in Supplementary Material.*
 
 <table>
 <thead>
 <tr>
 <th width="2000" align="left">Vegetation</th>
 <th width="2000" align="left">Subcategory</th>
-<th width="2000" align="left">Biomass consumption (t/ha)</th>
+<th width="2000" align="left">Biomass consumption (t ha⁻¹)</th>
 <th width="2000" align="left">Combustion factor</th>
 <th width="2000" align="left">Emission factor row</th>
 </tr>
 </thead>
 <tbody>
 <tr><td align="left">Boreal forest</td><td align="left">Wildfire (general)</td><td align="left">52.8 (48.4)</td><td align="left">0.40 (0.06)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Boreal forest</td><td align="left">Crown fire</td><td align="left">25.1 (7.9)</td><td align="left">0.43 (0.21)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Boreal forest</td><td align="left">Surface fire</td><td align="left">21.6 (25.1)</td><td align="left">0.15 (0.08)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Boreal forest</td><td align="left">Post logging slash burn</td><td align="left">69.6 (44.8)</td><td align="left">0.33 (0.13)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Boreal forest</td><td align="left">Land clearing fire</td><td align="left">87.5 (35.0)</td><td align="left">0.59</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Boreal forest</td><td align="left">All boreal forest</td><td align="left">41.0 (36.5)</td><td align="left">0.34 (0.17)</td><td align="left">Extra tropical forest</td></tr>
 <tr><td align="left">Other temperate forests</td><td align="left">Wildfire</td><td align="left">19.8 (6.3)</td><td align="left"></td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Other temperate forests</td><td align="left">Post logging slash burn</td><td align="left">77.5 (65.0)</td><td align="left">0.62 (0.12)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Other temperate forests</td><td align="left">Felled and burned (land clearing fire)</td><td align="left">48.4 (62.7)</td><td align="left">0.51</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Other temperate forests</td><td align="left">All other temperate forests</td><td align="left">50.4 (53.7)</td><td align="left">0.45 (0.16)</td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Shrublands</td><td align="left">Shrubland (general)</td><td align="left">26.7 (4.2)</td><td align="left">0.95</td><td align="left">Savanna and grassland</td></tr>
-<tr><td align="left">Shrublands</td><td align="left">All shrublands</td><td align="left">14.3 (9.0)</td><td align="left">0.72 (0.25)</td><td align="left">Savanna and grassland</td></tr>
-<tr><td align="left">Savanna grasslands and pastures</td><td align="left">All savanna grasslands (early dry season burns)</td><td align="left">2.1</td><td align="left">0.74</td><td align="left">Savanna and grassland</td></tr>
-<tr><td align="left">Savanna grasslands and pastures</td><td align="left">Grassland (mid or late dry season burns)</td><td align="left">4.1 (3.1)</td><td align="left">0.77 (0.26)</td><td align="left">Savanna and grassland</td></tr>
-<tr><td align="left">Other vegetation types</td><td align="left">Peatland</td><td align="left">41.0 (1.4)</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Other vegetation types</td><td align="left">Tundra</td><td align="left">10.0</td><td align="left"></td><td align="left">Savanna and grassland</td></tr>
 <tr><td align="left">Organic soil, boreal and temperate</td><td align="left">Wildfire (undrained peat)</td><td align="left">66 (46 to 86)</td><td align="left">1</td><td align="left">Wetlands Supplement, boreal and temperate</td></tr>
-<tr><td align="left">Organic soil, boreal and temperate</td><td align="left">Wildfire (drained peat)</td><td align="left">336 ± 4</td><td align="left">1</td><td align="left">Wetlands Supplement, boreal and temperate</td></tr>
 </tbody>
 </table>
 
-*Tab. 2 Four methods of disaggregating natural disturbance and Canada’s mean annual net emissions under each, 1990 to 2024 (Mt CO2e). SD, standard deviation; 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024.*
+*Tab. 2 Four methods of disaggregating natural disturbance and Canada’s mean annual net emissions under each, 1990 to 2024 (Mt CO2e yr-1). SD, standard deviation; 13 yrs, 2012 to 2024; 30 yrs, 1995 to 2024; 53 yrs, 1972 to 2024.*
 
 <table>
 <thead>
@@ -56,24 +41,24 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <th width="2000" align="left">Sampling method</th>
 <th width="2000" align="left">Left out of the national total</th>
 <th width="2000" align="left">Baseline extent</th>
-<th width="2000" align="left">13yrs</th>
-<th width="2000" align="left">30yrs</th>
-<th width="2000" align="left">53yrs</th>
+<th width="2000" align="left">13 yrs</th>
+<th width="2000" align="left">30 yrs</th>
+<th width="2000" align="left">53 yrs</th>
 </tr>
 </thead>
 <tbody>
 <tr><td align="left">Stand disaggregation, Canada's inventory</td><td align="left">Stand with over 20% of biomass killed</td><td align="left">Every stand, every year</td><td align="left">That stand, until harvest age</td><td align="left">None</td><td align="left">44.6</td><td align="left">44.6</td><td align="left">44.6</td><td align="left"></td><td align="left"></td></tr>
 <tr><td align="left">No disaggregation</td><td align="left">None</td><td align="left">None</td><td align="left">Nothing</td><td align="left">None</td><td align="left">180.4</td><td align="left">180.4</td><td align="left">180.4</td><td align="left"></td><td align="left"></td></tr>
 <tr><td align="left">Threshold rule</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">All baseline years</td><td align="left">All fire of that year</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">148.9</td><td align="left">148.9</td><td align="left">148.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Background level</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">Baseline years left after the years above mean plus 2 SD are removed, repeated until none is above</td><td align="left">Fire above the mean of those years</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">Background level</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">Baseline years left after years above mean plus 2 SD are removed, repeated until none is above</td><td align="left">Fire above the mean of those years</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td><td align="left"></td><td align="left"></td></tr>
 </tbody>
 </table>
 
 ![Fig. 2](03.outputs/PNG/fig-lines.png)
 
-*Fig. 2 Natural disturbance in Canada’s inventory and in the Tier 1 estimate, 1972 to 2024. (a) Fuel burned. (b) Trees killed and not burned. (c) After-fire emissions and removals. (d) Natural disturbance, each with Canada’s insect and other disturbances. CBM-CFS3, Carbon Budget Model of the Canadian Forest Sector.*
+*Fig. 2 Natural disturbance in Canada’s inventory and in the Tier 1 estimate, 1972 to 2024. (a) Fuel burned; (b) trees killed and not burned; (c) post-fire emissions and removals; and (d) total natural disturbance, each combined with Canada’s insect and other disturbances. CBM-CFS3, Carbon Budget Model of the Canadian Forest Sector.*
 
-*Tab. 3 Tier 1 fire estimate for Canada’s managed forest by ecological zone, 2023, with mean burned area for 1990 to 2024. Uncertainty, Approach 1 half width of the 95% interval for carbon dioxide.*
+*Tab. 3 Tier 1 fire estimate for Canada’s managed forest by ecological zone in 2023, with mean annual burned area for 1990 to 2024. Uncertainty denotes the Approach 1 half-width of the 95% confidence interval for CO2.*
 
 <table>
 <thead>
@@ -100,7 +85,7 @@ Escalating wildfire emissions worldwide are complicating national climate target
 </tbody>
 </table>
 
-*Tab. 4 Tier 1 fire estimate for 2023 by stratum, Canada and British Columbia (BC).*
+*Tab. 4 Tier 1 fire estimate for 2023 by stratum for Canada and British Columbia (BC).*
 
 <table>
 <thead>
@@ -140,9 +125,9 @@ Escalating wildfire emissions worldwide are complicating national climate target
 
 ![Fig. 3](03.outputs/PNG/fig-accounts.png)
 
-*Fig. 3 Net emissions of the land use sector by inventory category, Canada and British Columbia, 1990 to 2024. Lines, the sector total under stand disaggregation, as reported, and under no disaggregation.*
+*Fig. 3 Net emissions of the land-use sector by inventory category for Canada and British Columbia, 1990 to 2024. Lines show the sector total under stand disaggregation (as reported) and under no disaggregation.*
 
-*Tab. 5 Canada’s annual net emissions under four methods of disaggregating natural disturbance, 1990 to 2024 (Mt CO2e). 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024.*
+*Tab. 5 Canada’s annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada’s reported total under stand disaggregation), 1990 to 2024 (Mt CO2e). 13 yrs, baseline of 2012 to 2024; 30 yrs, 1995 to 2024; 53 yrs, 1972 to 2024.*
 
 <table>
 <thead>
@@ -153,9 +138,9 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <th width="2000" align="left">Stand disaggregation</th>
 <th width="2000" align="left">No disaggregation</th>
 <th width="2000" align="left">Threshold rule</th>
-<th width="2000" align="left">13yrs</th>
-<th width="2000" align="left">30yrs</th>
-<th width="2000" align="left">53yrs</th>
+<th width="2000" align="left">13 yrs</th>
+<th width="2000" align="left">30 yrs</th>
+<th width="2000" align="left">53 yrs</th>
 </tr>
 </thead>
 <tbody>
@@ -197,7 +182,7 @@ Escalating wildfire emissions worldwide are complicating national climate target
 </tbody>
 </table>
 
-*Tab. 6 Spread of Canada’s annual net emissions under four methods of disaggregating natural disturbance, and years above the emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, the years of burned area to 2024 behind each test; emissions baseline, mean net emissions of the five years before each year from 1995 to 2024.*
+*Tab. 6 Spread of Canada’s annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada’s reported total under stand disaggregation) and exceedances above the five-year emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, burned-area record length ending in 2024 behind each test; emissions baseline, rolling mean net emissions of the preceding five years from 1995 to 2024.*
 
 <table>
 <thead>
@@ -234,4 +219,4 @@ Escalating wildfire emissions worldwide are complicating national climate target
 
 ![Fig. 4](03.outputs/PNG/fig-baselines.png)
 
-*Fig. 4 Burned area and annual net emissions on disturbance baselines of 13, 30 and 53 years, Canada. (a) Burned area, 1972 to 2024. Bands, one and two SD each side of the background level. Dashed lines, each test’s mean + 2 × SD. Red points, years above the background level’s mean + 2 × SD, filled from 1990. (b) Net emissions under the four methods, 1990 to 2024, with their means. SD, standard deviation.*
+*Fig. 4 Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test’s mean + 2 × SD cutoff, and red points marking years above the background level’s mean + 2 × SD (filled from 1990); and (b) net emissions and period means under the four methods from 1990 to 2024. SD, standard deviation.*
