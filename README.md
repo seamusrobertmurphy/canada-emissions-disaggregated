@@ -4,7 +4,7 @@
 
 ## Abstract
 
-From 2003, IPCC guidance for national greenhouse gas inventories counted all emissions and removals on managed land as human-caused, a convention called the managed land proxy. The IPCC’s 2019 Refinement kept the proxy but let countries disaggregate, or report separately, natural disturbance such as wildfire, and left the method and record length to each. From 1990 to 2024, Canada’s land use sector averaged a net source of 44.6 million tonnes of carbon dioxide equivalent a year with disaggregation and 119.9 without. In 2023, Canada’s largest fire year, the sector was a net sink of 8.7 million tonnes with disaggregation and a net source of 991 without. Earlier studies compared disaggregation methods, but rarely across record lengths on one national record. This study compared four disaggregation methods on three series of Canada’s natural disturbance emissions and removals (1972 to 2024, 2,000 simulated fire histories). Two were rebuilt with the IPCC’s Tier 1 method from the National Burned Area Composite and MODIS MCD64A1 burned area; the third was the national inventory’s. The methods were no disaggregation, the inventory’s approach, an outlier test and the 2013 Kyoto Protocol Supplement’s background level. Both flagged years above the mean plus two standard deviations of 13 to 45 year baselines. A reduction was the mean net emissions of 2012 to 2016 minus a later year’s. With management fixed, the methods’ mean annual reductions spanned 49.8 million tonnes on the composite’s series and 77.9 on the inventory’s. The method moved the expected reduction three to seven times more than baseline length, and more in about four of five single histories. With no disaggregation left out, those figures were 1.6 to 2.5 times and about half. Under the background level, a 45 year baseline instead of 13 cut the half width of the 90% range of reductions from 111 to 58 million tonnes. The rebuilt series followed the inventory’s fire year emissions (r = 0.994 and 0.993, p < 0.001), but not its later removals and decay. These results supported reporting each reduction with its method and baseline length, in national inventories and smaller jurisdictions seeking carbon credits.
+From 2003, IPCC guidance for national greenhouse gas inventories counted all emissions and removals on managed land as human-caused, a convention called the managed land proxy. The IPCC’s 2019 Refinement kept the proxy but let countries disaggregate, or report separately, natural disturbance such as wildfire, and left the method and record length to each. From 1990 to 2024, Canada’s land use sector averaged a net source of 44.6 million tonnes of carbon dioxide equivalent a year with disaggregation and 119.9 without. In 2023, Canada’s largest fire year, the sector was a net sink of 8.7 million tonnes with disaggregation and a net source of 991.3 without. Earlier studies compared disaggregation methods, but rarely across record lengths on one national record. This study compared four disaggregation methods on Canada’s annual net emissions (1990 to 2024). Fire emissions and regrowth were rebuilt with the IPCC’s Tier 1 method from the inventory’s burned area record, the National Burned Area Composite (1972 to 2024). The methods were no disaggregation, the inventory’s stand disaggregation, a threshold rule and the 2013 Kyoto Protocol Supplement’s background level. The threshold rule excluded years whose burned area exceeded the mean plus two standard deviations of a 13, 30 or 53 year baseline, and left out their natural disturbance. The background level applied that test after iterative outlier removal, which lowered the cutoff, and left out only the part above the baseline mean. On the Tier 1 estimate, net emissions averaged 180.4 million tonnes a year with no disaggregation and 148.9 under the threshold rule, against 44.6 under stand disaggregation. The threshold rule excluded only 2023 with every baseline. Under the background level, longer baselines excluded more years. The 13 year baseline excluded one year and averaged 154.1 million tonnes, and the 53 year baseline excluded nine and averaged 108.3. Tier 1 emissions rose and fell with the inventory’s in the year of each fire (r = 0.994, p < 0.001), but not in later years. These results supported reporting net emissions with their method and baseline length, in national inventories and smaller jurisdictions seeking carbon credits.
 
 ![Fig. 1](03.outputs/PNG/fig-zones.png)
 
@@ -44,104 +44,42 @@ From 2003, IPCC guidance for national greenhouse gas inventories counted all emi
 </tbody>
 </table>
 
-![Fig. 2](03.outputs/PNG/fig-accounts.png)
-
-*Fig. 2 Net emissions of the land use sector for Canada and British Columbia, 1990 to 2024, by inventory category, with the natural disturbance line that the reported total left out. The lines give the disaggregated account, the total Canada reported, and the undisaggregated account, that total plus the natural disturbance line. In Canada, Wetlands, at 5.4 to 10.0 Mt CO2e a year, and Settlements, at 3.7 to 6.3 Mt, were too small to show at this scale.*
-
-*Tab. 2 Net emissions, five-year mean and reduction for Canada’s managed land under three accounts, 2017 to 2024. The five-year mean was that of 2012 to 2016, and the reduction was the mean minus the year’s net emissions. The threshold account left out the natural disturbance line only in years its 13 year baseline classed as natural.*
+*Tab. 2 Four methods of disaggregating natural disturbance and Canada’s mean annual net emissions under each, 1990 to 2024 (Mt CO2e). SD, standard deviation; 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024.*
 
 <table>
 <thead>
 <tr>
-<th width="2000" align="left">Year</th>
-<th width="2000" align="left">Account</th>
-<th width="2000" align="left">Net emissions (Mt CO2e)</th>
-<th width="2000" align="left">Five-year mean (Mt CO2e)</th>
-<th width="2000" align="left">Reduction (Mt CO2e)</th>
+<th width="2000" align="left"></th>
+<th width="2000" align="left">Mean net emissions (Mt CO2e a year)</th>
+<th width="2000" align="left">Method</th>
+<th width="2000" align="left">Disaggregation filter</th>
+<th width="2000" align="left">Sampling method</th>
+<th width="2000" align="left">Left out of the national total</th>
+<th width="2000" align="left">Baseline extent</th>
+<th width="2000" align="left">13yrs</th>
+<th width="2000" align="left">30yrs</th>
+<th width="2000" align="left">53yrs</th>
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">2017</td><td align="left">Disaggregated</td><td align="left">19.0</td><td align="left">25.7</td><td align="left">6.7</td></tr>
-<tr><td align="left">2017</td><td align="left">Undisaggregated</td><td align="left">219.0</td><td align="left">137.7</td><td align="left">-81.3</td></tr>
-<tr><td align="left">2017</td><td align="left">Threshold</td><td align="left">219.0</td><td align="left">91.7</td><td align="left">-127.3</td></tr>
-<tr><td align="left">2018</td><td align="left">Disaggregated</td><td align="left">24.0</td><td align="left">25.7</td><td align="left">1.7</td></tr>
-<tr><td align="left">2018</td><td align="left">Undisaggregated</td><td align="left">264.0</td><td align="left">137.7</td><td align="left">-126.3</td></tr>
-<tr><td align="left">2018</td><td align="left">Threshold</td><td align="left">24.0</td><td align="left">91.7</td><td align="left">67.7</td></tr>
-<tr><td align="left">2019</td><td align="left">Disaggregated</td><td align="left">16.0</td><td align="left">25.7</td><td align="left">9.7</td></tr>
-<tr><td align="left">2019</td><td align="left">Undisaggregated</td><td align="left">156.0</td><td align="left">137.7</td><td align="left">-18.3</td></tr>
-<tr><td align="left">2019</td><td align="left">Threshold</td><td align="left">156.0</td><td align="left">91.7</td><td align="left">-64.3</td></tr>
-<tr><td align="left">2020</td><td align="left">Disaggregated</td><td align="left">26.0</td><td align="left">25.7</td><td align="left">-0.3</td></tr>
-<tr><td align="left">2020</td><td align="left">Undisaggregated</td><td align="left">28.7</td><td align="left">137.7</td><td align="left">109.0</td></tr>
-<tr><td align="left">2020</td><td align="left">Threshold</td><td align="left">28.7</td><td align="left">91.7</td><td align="left">63.0</td></tr>
-<tr><td align="left">2021</td><td align="left">Disaggregated</td><td align="left">14.0</td><td align="left">25.7</td><td align="left">11.7</td></tr>
-<tr><td align="left">2021</td><td align="left">Undisaggregated</td><td align="left">304.0</td><td align="left">137.7</td><td align="left">-166.3</td></tr>
-<tr><td align="left">2021</td><td align="left">Threshold</td><td align="left">14.0</td><td align="left">91.7</td><td align="left">77.7</td></tr>
-<tr><td align="left">2022</td><td align="left">Disaggregated</td><td align="left">46.0</td><td align="left">25.7</td><td align="left">-20.3</td></tr>
-<tr><td align="left">2022</td><td align="left">Undisaggregated</td><td align="left">135.0</td><td align="left">137.7</td><td align="left">2.7</td></tr>
-<tr><td align="left">2022</td><td align="left">Threshold</td><td align="left">135.0</td><td align="left">91.7</td><td align="left">-43.3</td></tr>
-<tr><td align="left">2023</td><td align="left">Disaggregated</td><td align="left">-8.7</td><td align="left">25.7</td><td align="left">34.4</td></tr>
-<tr><td align="left">2023</td><td align="left">Undisaggregated</td><td align="left">991.3</td><td align="left">137.7</td><td align="left">-853.6</td></tr>
-<tr><td align="left">2023</td><td align="left">Threshold</td><td align="left">-8.7</td><td align="left">91.7</td><td align="left">100.4</td></tr>
-<tr><td align="left">2024</td><td align="left">Disaggregated</td><td align="left">4.3</td><td align="left">25.7</td><td align="left">21.4</td></tr>
-<tr><td align="left">2024</td><td align="left">Undisaggregated</td><td align="left">434.3</td><td align="left">137.7</td><td align="left">-296.6</td></tr>
-<tr><td align="left">2024</td><td align="left">Threshold</td><td align="left">4.3</td><td align="left">91.7</td><td align="left">87.4</td></tr>
+<tr><td align="left">Stand disaggregation, Canada's inventory</td><td align="left">Stand with over 20% of biomass killed</td><td align="left">Every stand, every year</td><td align="left">That stand, until harvest age</td><td align="left">None</td><td align="left">44.6</td><td align="left">44.6</td><td align="left">44.6</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">No disaggregation</td><td align="left">None</td><td align="left">None</td><td align="left">Nothing</td><td align="left">None</td><td align="left">180.4</td><td align="left">180.4</td><td align="left">180.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">Threshold rule</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">All baseline years</td><td align="left">All fire of that year</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">148.9</td><td align="left">148.9</td><td align="left">148.9</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">Background level</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">Baseline years left after the years above mean plus 2 SD are removed, repeated until none is above</td><td align="left">Fire above the mean of those years</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td><td align="left"></td><td align="left"></td></tr>
 </tbody>
 </table>
 
-*Tab. 3 Emission reductions under four treatments of the natural disturbance line on three lines, and the annual reductions that natural disturbance alone produced in simulated histories with management fixed. The MODIS and NBAC lines were rebuilt with the IPCC Tier 1 method on MCD64A1 and the National Burned Area Composite, and Canada’s line came from CBM-CFS3. Positive reductions summed the positive differences between each account’s 2012 to 2016 mean and its emissions of 2017 to 2024. The mean and standard deviation were those of the simulated annual reductions, and the half width was half the range from their 5th to 95th percentile. The simulated threshold rule tested burned area, so the rows testing fire emissions and the line had no simulated values. Tab. S4 in Supplementary material gave every baseline from 13 years.*
+![Fig. 2](03.outputs/PNG/fig-lines.png)
 
-<table>
-<thead>
-<tr>
-<th width="2000" align="left">Treatment</th>
-<th width="2000" align="left">Test series</th>
-<th width="2000" align="left">Baseline (years)</th>
-<th width="2000" align="left">MODIS, positive (Mt CO2e)</th>
-<th width="2000" align="left">MODIS, mean (SD) (Mt CO2e a year)</th>
-<th width="2000" align="left">MODIS, 90% half width (Mt CO2e a year)</th>
-<th width="2000" align="left">NBAC, positive (Mt CO2e)</th>
-<th width="2000" align="left">NBAC, mean (SD) (Mt CO2e a year)</th>
-<th width="2000" align="left">NBAC, 90% half width (Mt CO2e a year)</th>
-<th width="2000" align="left">Canada, positive (Mt CO2e)</th>
-<th width="2000" align="left">Canada, mean (SD) (Mt CO2e a year)</th>
-<th width="2000" align="left">Canada, 90% half width (Mt CO2e a year)</th>
-</tr>
-</thead>
-<tbody>
-<tr><td align="left">No disaggregation</td><td align="left"></td><td align="left"></td><td align="left">357.9</td><td align="left">−76.5 (186.1)</td><td align="left">281</td><td align="left">377.5</td><td align="left">−42.1 (260.6)</td><td align="left">469</td><td align="left">111.7</td><td align="left">−77.9 (222.0)</td><td align="left">395</td></tr>
-<tr><td align="left">Canada's approach</td><td align="left"></td><td align="left"></td><td align="left">85.6</td><td align="left">0.0 (0.0)</td><td align="left">0</td><td align="left">85.6</td><td align="left">0.0 (0.0)</td><td align="left">0</td><td align="left">85.6</td><td align="left">0.0 (0.0)</td><td align="left">0</td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Fire emissions</td><td align="left">13</td><td align="left">720.0</td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left"></td><td align="left"></td><td align="left">396.2</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Fire emissions</td><td align="left">16</td><td align="left">720.0</td><td align="left"></td><td align="left"></td><td align="left">676.1</td><td align="left"></td><td align="left"></td><td align="left">468.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Fire emissions</td><td align="left">27</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">676.1</td><td align="left"></td><td align="left"></td><td align="left">396.2</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Fire emissions</td><td align="left">45</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Natural disturbance line</td><td align="left">13</td><td align="left">596.6</td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left"></td><td align="left"></td><td align="left">468.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Natural disturbance line</td><td align="left">16</td><td align="left">596.6</td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left"></td><td align="left"></td><td align="left">468.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Natural disturbance line</td><td align="left">27</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left"></td><td align="left"></td><td align="left">468.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Burned area</td><td align="left">13</td><td align="left">596.6</td><td align="left">25.3 (116.0)</td><td align="left">178</td><td align="left">570.8</td><td align="left">−5.2 (124.9)</td><td align="left">201</td><td align="left">328.5</td><td align="left">−40.8 (115.6)</td><td align="left">186</td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Burned area</td><td align="left">16</td><td align="left">596.6</td><td align="left">29.3 (112.4)</td><td align="left">172</td><td align="left">570.8</td><td align="left">−8.8 (121.8)</td><td align="left">198</td><td align="left">328.5</td><td align="left">−44.0 (113.2)</td><td align="left">185</td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Burned area</td><td align="left">27</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left">−11.5 (115.0)</td><td align="left">189</td><td align="left">328.5</td><td align="left">−46.2 (108.0)</td><td align="left">179</td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Burned area</td><td align="left">45</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">570.8</td><td align="left">−10.4 (104.5)</td><td align="left">170</td><td align="left">328.5</td><td align="left">−44.2 (100.8)</td><td align="left">165</td></tr>
-<tr><td align="left">Background level</td><td align="left">Natural disturbance line</td><td align="left">13</td><td align="left">227.3</td><td align="left">5.2 (61.8)</td><td align="left">109</td><td align="left">229.4</td><td align="left">7.7 (73.5)</td><td align="left">114</td><td align="left">232.8</td><td align="left">−3.0 (59.8)</td><td align="left">89</td></tr>
-<tr><td align="left">Background level</td><td align="left">Natural disturbance line</td><td align="left">16</td><td align="left">230.4</td><td align="left">6.8 (56.9)</td><td align="left">101</td><td align="left">235.3</td><td align="left">4.2 (62.0)</td><td align="left">99</td><td align="left">278.9</td><td align="left">−0.4 (55.6)</td><td align="left">84</td></tr>
-<tr><td align="left">Background level</td><td align="left">Natural disturbance line</td><td align="left">27</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">273.1</td><td align="left">1.8 (46.5)</td><td align="left">79</td><td align="left">466.5</td><td align="left">13.2 (62.0)</td><td align="left">96</td></tr>
-<tr><td align="left">Background level</td><td align="left">Burned area</td><td align="left">13</td><td align="left">255.2</td><td align="left">24.1 (55.7)</td><td align="left">97</td><td align="left">217.1</td><td align="left">5.7 (72.6)</td><td align="left">111</td><td align="left">68.4</td><td align="left">−27.5 (66.7)</td><td align="left">104</td></tr>
-<tr><td align="left">Background level</td><td align="left">Burned area</td><td align="left">16</td><td align="left">257.4</td><td align="left">27.6 (50.3)</td><td align="left">87</td><td align="left">220.1</td><td align="left">2.2 (60.4)</td><td align="left">97</td><td align="left">70.0</td><td align="left">−29.3 (57.8)</td><td align="left">92</td></tr>
-<tr><td align="left">Background level</td><td align="left">Burned area</td><td align="left">27</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">231.2</td><td align="left">−0.5 (44.4)</td><td align="left">77</td><td align="left">76.0</td><td align="left">−28.3 (46.9)</td><td align="left">77</td></tr>
-<tr><td align="left">Background level</td><td align="left">Burned area</td><td align="left">45</td><td align="left"></td><td align="left"></td><td align="left"></td><td align="left">240.2</td><td align="left">1.1 (33.8)</td><td align="left">58</td><td align="left">80.9</td><td align="left">−21.8 (38.9)</td><td align="left">64</td></tr>
-</tbody>
-</table>
+*Fig. 2 Natural disturbance in Canada’s inventory and in the Tier 1 estimate, 1972 to 2024. (a) Fuel burned. (b) Trees killed and not burned. (c) After-fire emissions and removals. (d) Natural disturbance, each with Canada’s insect and other disturbances. CBM-CFS3, Carbon Budget Model of the Canadian Forest Sector.*
 
-![Fig. 3](03.outputs/PNG/fig-lines.png)
-
-*Fig. 3 Canada’s natural disturbance line and the lines rebuilt with the IPCC Tier 1 method on two burned area records, MCD64A1 for 2001 to 2024 and the National Burned Area Composite for 1972 to 2024. (a) Fuel burned, by Equations 2.27 and 2.8, and Canada’s immediate wildfire emissions. (b) Trees killed and not burned, by Equation 2.14, which Canada’s model moved to dead organic matter. (c) After-fire emissions and removals, which in the Tier 1 lines were regrowth alone. (d) The natural disturbance line, each line with Canada’s insect and other disturbances. Canada’s values came from CBM-CFS3 (ECCC 2026 p. 203).*
-
-*Tab. 4 The Tier 1 fire estimate for Canada by ecological zone from the national fire record, 2023, with each zone’s burned area averaged over 2001 to 2024. Biomass consumption and the emission factors were the zone’s rows of the Tier 1 defaults of Tab. S1 in Supplementary material. The uncertainty was the Approach 1 half width of the 95% interval for carbon dioxide, with no error on burned area. The last row was the estimate generated by the FAOSTAT algorithm.*
+*Tab. 3 Tier 1 fire estimate for Canada’s managed forest by ecological zone, 2023, with mean burned area for 1990 to 2024. Uncertainty, Approach 1 half width of the 95% interval for carbon dioxide.*
 
 <table>
 <thead>
 <tr>
 <th width="2000" align="left">Ecological zone</th>
-<th width="2000" align="left">Burned 2001 to 2024 (kha a year)</th>
+<th width="2000" align="left">Burned 1990 to 2024 (kha a year)</th>
 <th width="2000" align="left">Burned 2023 (kha)</th>
 <th width="2000" align="left">Biomass consumption (t/ha)</th>
 <th width="2000" align="left">CO2 (Mt)</th>
@@ -152,21 +90,17 @@ From 2003, IPCC guidance for national greenhouse gas inventories counted all emi
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">Boreal tundra woodland</td><td align="left">1355</td><td align="left">10967</td><td align="left">52.8</td><td align="left">908.6</td><td align="left">2722</td><td align="left">150.6</td><td align="left">1024.7</td><td align="left">180</td></tr>
-<tr><td align="left">Boreal coniferous forest</td><td align="left">1226</td><td align="left">4912</td><td align="left">52.8</td><td align="left">407.0</td><td align="left">1219</td><td align="left">67.4</td><td align="left">459.0</td><td align="left">180</td></tr>
-<tr><td align="left">Temperate mountain system</td><td align="left">199</td><td align="left">744</td><td align="left">19.8</td><td align="left">23.1</td><td align="left">69</td><td align="left">3.8</td><td align="left">26.0</td><td align="left">64</td></tr>
-<tr><td align="left">Boreal mountain system</td><td align="left">249</td><td align="left">634</td><td align="left">52.8</td><td align="left">52.5</td><td align="left">157</td><td align="left">8.7</td><td align="left">59.2</td><td align="left">180</td></tr>
-<tr><td align="left">Temperate desert</td><td align="left">46</td><td align="left">179</td><td align="left">4.1</td><td align="left">1.2</td><td align="left">2</td><td align="left">0.2</td><td align="left">1.3</td><td align="left">149</td></tr>
-<tr><td align="left">Temperate continental forest</td><td align="left">25</td><td align="left">81</td><td align="left">19.8</td><td align="left">2.5</td><td align="left">8</td><td align="left">0.4</td><td align="left">2.8</td><td align="left">64</td></tr>
-<tr><td align="left">Polar</td><td align="left">6</td><td align="left">68</td><td align="left">10.0</td><td align="left">1.1</td><td align="left">2</td><td align="left">0.1</td><td align="left">1.2</td><td align="left"></td></tr>
-<tr><td align="left">Temperate steppe</td><td align="left">5</td><td align="left">15</td><td align="left">4.1</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.1</td><td align="left">149</td></tr>
-<tr><td align="left">Temperate oceanic forest</td><td align="left">0</td><td align="left">4</td><td align="left">19.8</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.1</td><td align="left">64</td></tr>
-<tr><td align="left">All zones</td><td align="left">3112</td><td align="left">17604</td><td align="left">50.5</td><td align="left">1396.2</td><td align="left">4179</td><td align="left">231.3</td><td align="left">1574.5</td><td align="left">177</td></tr>
-<tr><td align="left">FAOSTAT, other forest, one coefficient</td><td align="left">340</td><td align="left">2750</td><td align="left">42.2</td><td align="left">187.0</td><td align="left">267</td><td align="left">24.3</td><td align="left">200.9</td><td align="left">175</td></tr>
+<tr><td align="left">Boreal tundra woodland</td><td align="left">427</td><td align="left">4591</td><td align="left">52.8</td><td align="left">380.3</td><td align="left">1139</td><td align="left">63.0</td><td align="left">428.9</td><td align="left">180</td></tr>
+<tr><td align="left">Boreal coniferous forest</td><td align="left">594</td><td align="left">3600</td><td align="left">52.8</td><td align="left">298.2</td><td align="left">893</td><td align="left">49.4</td><td align="left">336.3</td><td align="left">180</td></tr>
+<tr><td align="left">Temperate mountain system</td><td align="left">118</td><td align="left">638</td><td align="left">19.8</td><td align="left">19.8</td><td align="left">59</td><td align="left">3.3</td><td align="left">22.4</td><td align="left">64</td></tr>
+<tr><td align="left">Boreal mountain system</td><td align="left">101</td><td align="left">215</td><td align="left">52.8</td><td align="left">17.8</td><td align="left">53</td><td align="left">3.0</td><td align="left">20.1</td><td align="left">180</td></tr>
+<tr><td align="left">Temperate continental forest</td><td align="left">25</td><td align="left">91</td><td align="left">19.8</td><td align="left">2.8</td><td align="left">8</td><td align="left">0.5</td><td align="left">3.2</td><td align="left">64</td></tr>
+<tr><td align="left">Temperate oceanic forest</td><td align="left">0</td><td align="left">2</td><td align="left">19.8</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.1</td><td align="left">64</td></tr>
+<tr><td align="left">All zones</td><td align="left">1265</td><td align="left">9136</td><td align="left">50.2</td><td align="left">719.0</td><td align="left">2154</td><td align="left">119.2</td><td align="left">810.9</td><td align="left">175</td></tr>
 </tbody>
 </table>
 
-*Tab. 5 The Tier 1 fire estimate for 2023 by stratum, for Canada and for British Columbia (BC), from the fire points. Each fire took the row of Tab. 1 for its ecological zone and fire type. Every fire on organic soil also took the undrained peat row of the Wetlands Supplement as a second term. Ignition, fire type and month are the record’s own fields; the soil class and the land cover are the raster values at the fire’s location.*
+*Tab. 4 Tier 1 fire estimate for 2023 by stratum, Canada and British Columbia (BC).*
 
 <table>
 <thead>
@@ -182,29 +116,122 @@ From 2003, IPCC guidance for national greenhouse gas inventories counted all emi
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">Ignition</td><td align="left">Natural</td><td align="left">16220</td><td align="left">1372.2</td><td align="left">457.4</td><td align="left">2758</td><td align="left">203.0</td><td align="left">103.6</td></tr>
-<tr><td align="left"></td><td align="left">Unknown</td><td align="left">888</td><td align="left">56.5</td><td align="left">32.2</td><td align="left">93</td><td align="left">6.5</td><td align="left">0.2</td></tr>
-<tr><td align="left"></td><td align="left">Human</td><td align="left">496</td><td align="left">39.9</td><td align="left">0.5</td><td align="left">49</td><td align="left">3.8</td><td align="left">0.0</td></tr>
-<tr><td align="left">Fire type</td><td align="left">Unspecified</td><td align="left">15523</td><td align="left">1380.0</td><td align="left">403.4</td><td align="left">2899</td><td align="left">213.2</td><td align="left">103.8</td></tr>
-<tr><td align="left"></td><td align="left">Surface</td><td align="left">1028</td><td align="left">39.3</td><td align="left">52.7</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Crown</td><td align="left">1000</td><td align="left">44.4</td><td align="left">33.0</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Ground</td><td align="left">53</td><td align="left">5.0</td><td align="left">1.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Prescribed</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left">Month</td><td align="left">April to May</td><td align="left">6545</td><td align="left">529.9</td><td align="left">195.4</td><td align="left">1040</td><td align="left">96.6</td><td align="left">30.2</td></tr>
-<tr><td align="left"></td><td align="left">July</td><td align="left">5016</td><td align="left">414.7</td><td align="left">166.4</td><td align="left">1086</td><td align="left">61.7</td><td align="left">35.9</td></tr>
-<tr><td align="left"></td><td align="left">June</td><td align="left">4793</td><td align="left">412.6</td><td align="left">67.5</td><td align="left">631</td><td align="left">45.5</td><td align="left">30.2</td></tr>
-<tr><td align="left"></td><td align="left">August to October</td><td align="left">1248</td><td align="left">111.2</td><td align="left">60.8</td><td align="left">142</td><td align="left">9.3</td><td align="left">7.5</td></tr>
-<tr><td align="left"></td><td align="left">Other months</td><td align="left">2</td><td align="left">0.2</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left">Soil class</td><td align="left">Mineral</td><td align="left">12496</td><td align="left">1035.3</td><td align="left">0.0</td><td align="left">1895</td><td align="left">119.6</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Organic</td><td align="left">4702</td><td align="left">395.9</td><td align="left">490.1</td><td align="left">996</td><td align="left">93.0</td><td align="left">103.8</td></tr>
-<tr><td align="left"></td><td align="left">Other</td><td align="left">406</td><td align="left">37.5</td><td align="left">0.0</td><td align="left">9</td><td align="left">0.6</td><td align="left">0.0</td></tr>
-<tr><td align="left">Land cover</td><td align="left">Woody savanna, IGBP 8</td><td align="left">8605</td><td align="left">688.0</td><td align="left">330.3</td><td align="left">1367</td><td align="left">99.0</td><td align="left">77.8</td></tr>
-<tr><td align="left"></td><td align="left">Savanna, IGBP 9</td><td align="left">5241</td><td align="left">487.6</td><td align="left">117.3</td><td align="left">1</td><td align="left">0.1</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Forest, IGBP 1 to 5</td><td align="left">2704</td><td align="left">205.4</td><td align="left">42.2</td><td align="left">1458</td><td align="left">112.9</td><td align="left">26.0</td></tr>
-<tr><td align="left"></td><td align="left">Shrubland, IGBP 6 to 7</td><td align="left">506</td><td align="left">43.5</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Other</td><td align="left">334</td><td align="left">29.6</td><td align="left">0.0</td><td align="left">8</td><td align="left">0.5</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Wetland, IGBP 11</td><td align="left">140</td><td align="left">13.1</td><td align="left">0.2</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
-<tr><td align="left"></td><td align="left">Grassland, IGBP 10</td><td align="left">73</td><td align="left">1.5</td><td align="left">0.0</td><td align="left">65</td><td align="left">0.8</td><td align="left">0.0</td></tr>
-<tr><td align="left">All fires</td><td align="left"></td><td align="left">17604</td><td align="left">1468.6</td><td align="left">490.1</td><td align="left">2899</td><td align="left">213.2</td><td align="left">103.8</td></tr>
+<tr><td align="left">Ignition</td><td align="left">Natural</td><td align="left">8511</td><td align="left">754.6</td><td align="left">216.3</td><td align="left">2081</td><td align="left">159.1</td><td align="left">79.2</td></tr>
+<tr><td align="left"></td><td align="left">Human</td><td align="left">398</td><td align="left">35.3</td><td align="left">6.2</td><td align="left">46</td><td align="left">3.7</td><td align="left">0.0</td></tr>
+<tr><td align="left"></td><td align="left">Unknown</td><td align="left">228</td><td align="left">21.1</td><td align="left">5.7</td><td align="left">2</td><td align="left">0.1</td><td align="left">0.0</td></tr>
+<tr><td align="left">Month</td><td align="left">April to May</td><td align="left">4393</td><td align="left">408.8</td><td align="left">162.6</td><td align="left">1165</td><td align="left">108.4</td><td align="left">61.4</td></tr>
+<tr><td align="left"></td><td align="left">June</td><td align="left">2710</td><td align="left">237.3</td><td align="left">37.9</td><td align="left">375</td><td align="left">24.3</td><td align="left">10.2</td></tr>
+<tr><td align="left"></td><td align="left">July</td><td align="left">1369</td><td align="left">104.8</td><td align="left">22.4</td><td align="left">486</td><td align="left">22.3</td><td align="left">3.5</td></tr>
+<tr><td align="left"></td><td align="left">August to October</td><td align="left">654</td><td align="left">59.4</td><td align="left">4.9</td><td align="left">103</td><td align="left">7.9</td><td align="left">4.1</td></tr>
+<tr><td align="left"></td><td align="left">Other months</td><td align="left">9</td><td align="left">0.7</td><td align="left">0.4</td><td align="left">1</td><td align="left">0.1</td><td align="left">0.0</td></tr>
+<tr><td align="left">Soil class</td><td align="left">Mineral</td><td align="left">6828</td><td align="left">595.8</td><td align="left">0.0</td><td align="left">1359</td><td align="left">91.5</td><td align="left">0.0</td></tr>
+<tr><td align="left"></td><td align="left">Organic</td><td align="left">2189</td><td align="left">204.5</td><td align="left">228.2</td><td align="left">760</td><td align="left">71.0</td><td align="left">79.2</td></tr>
+<tr><td align="left"></td><td align="left">Other</td><td align="left">120</td><td align="left">10.6</td><td align="left">0.0</td><td align="left">11</td><td align="left">0.5</td><td align="left">0.0</td></tr>
+<tr><td align="left">Land cover</td><td align="left">Woody savanna, IGBP 8</td><td align="left">5292</td><td align="left">470.6</td><td align="left">155.0</td><td align="left">1089</td><td align="left">81.6</td><td align="left">58.0</td></tr>
+<tr><td align="left"></td><td align="left">Forest, IGBP 1 to 5</td><td align="left">2316</td><td align="left">200.1</td><td align="left">49.8</td><td align="left">965</td><td align="left">76.7</td><td align="left">18.6</td></tr>
+<tr><td align="left"></td><td align="left">Savanna, IGBP 9</td><td align="left">1235</td><td align="left">115.3</td><td align="left">21.5</td><td align="left">25</td><td align="left">2.3</td><td align="left">2.5</td></tr>
+<tr><td align="left"></td><td align="left">Shrubland, IGBP 6 to 7</td><td align="left">114</td><td align="left">10.7</td><td align="left">0.5</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.0</td></tr>
+<tr><td align="left"></td><td align="left">Grassland, IGBP 10</td><td align="left">91</td><td align="left">6.5</td><td align="left">0.5</td><td align="left">42</td><td align="left">2.0</td><td align="left">0.1</td></tr>
+<tr><td align="left"></td><td align="left">Other</td><td align="left">58</td><td align="left">5.1</td><td align="left">0.5</td><td align="left">7</td><td align="left">0.3</td><td align="left">0.0</td></tr>
+<tr><td align="left"></td><td align="left">Wetland, IGBP 11</td><td align="left">29</td><td align="left">2.7</td><td align="left">0.3</td><td align="left">1</td><td align="left">0.0</td><td align="left">0.0</td></tr>
+<tr><td align="left">All fires</td><td align="left"></td><td align="left">9136</td><td align="left">810.9</td><td align="left">228.2</td><td align="left">2130</td><td align="left">163.0</td><td align="left">79.2</td></tr>
 </tbody>
 </table>
+
+![Fig. 3](03.outputs/PNG/fig-accounts.png)
+
+*Fig. 3 Net emissions of the land use sector by inventory category, Canada and British Columbia, 1990 to 2024. Lines, the sector total under stand disaggregation, as reported, and under no disaggregation.*
+
+*Tab. 5 Canada’s annual net emissions under four methods of disaggregating natural disturbance, 1990 to 2024 (Mt CO2e). 13yrs, baseline of 2012 to 2024; 30yrs, 1995 to 2024; 53yrs, 1972 to 2024.*
+
+<table>
+<thead>
+<tr>
+<th width="2000" align="left"></th>
+<th width="2000" align="left">Background level</th>
+<th width="2000" align="left">Year</th>
+<th width="2000" align="left">Stand disaggregation</th>
+<th width="2000" align="left">No disaggregation</th>
+<th width="2000" align="left">Threshold rule</th>
+<th width="2000" align="left">13yrs</th>
+<th width="2000" align="left">30yrs</th>
+<th width="2000" align="left">53yrs</th>
+</tr>
+</thead>
+<tbody>
+<tr><td align="left">1990</td><td align="left">61.0</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1991</td><td align="left">51.0</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1992</td><td align="left">62.0</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1993</td><td align="left">74.0</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1994</td><td align="left">64.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1995</td><td align="left">73.0</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">158.9</td><td align="left">138.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1996</td><td align="left">62.0</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1997</td><td align="left">59.0</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1998</td><td align="left">51.0</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">123.9</td><td align="left">106.5</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1999</td><td align="left">55.0</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2000</td><td align="left">62.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2001</td><td align="left">47.0</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2002</td><td align="left">79.0</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2003</td><td align="left">76.0</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2004</td><td align="left">75.0</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2005</td><td align="left">81.0</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2006</td><td align="left">60.0</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2007</td><td align="left">58.0</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2008</td><td align="left">46.0</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2009</td><td align="left">14.0</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2010</td><td align="left">41.0</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2011</td><td align="left">40.0</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2012</td><td align="left">26.0</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2013</td><td align="left">28.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2014</td><td align="left">6.4</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">95.2</td><td align="left">74.0</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2015</td><td align="left">42.0</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">124.8</td><td align="left">105.1</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2016</td><td align="left">26.0</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2017</td><td align="left">19.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">108.7</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2018</td><td align="left">24.0</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">102.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2019</td><td align="left">16.0</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2020</td><td align="left">26.0</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2021</td><td align="left">14.0</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">104.0</td><td align="left">82.5</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2022</td><td align="left">46.0</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2023</td><td align="left">−8.7</td><td align="left">1096.1</td><td align="left">−8.7</td><td align="left">174.4</td><td align="left">85.1</td><td align="left">62.8</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">2024</td><td align="left">4.3</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">94.4</td><td align="left">73.0</td><td align="left"></td><td align="left"></td></tr>
+</tbody>
+</table>
+
+*Tab. 6 Spread of Canada’s annual net emissions under four methods of disaggregating natural disturbance, and years above the emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, the years of burned area to 2024 behind each test; emissions baseline, mean net emissions of the five years before each year from 1995 to 2024.*
+
+<table>
+<thead>
+<tr>
+<th width="2000" align="left">Measure</th>
+<th width="2000" align="left">Disturbance baseline</th>
+<th width="2000" align="left">Stand disaggregation</th>
+<th width="2000" align="left">No disaggregation</th>
+<th width="2000" align="left">Threshold rule</th>
+<th width="2000" align="left">Background level</th>
+</tr>
+</thead>
+<tbody>
+<tr><td align="left">Years excluded</td><td align="left">13 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">1</td></tr>
+<tr><td align="left">30 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">7</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">9</td><td align="left"></td></tr>
+<tr><td align="left">Mean net emissions</td><td align="left">13 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">154.1</td></tr>
+<tr><td align="left">30 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">119.7</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">108.3</td><td align="left"></td></tr>
+<tr><td align="left">Standard deviation</td><td align="left">13 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">92.0</td></tr>
+<tr><td align="left">30 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">57.7</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">50.9</td><td align="left"></td></tr>
+<tr><td align="left">Coefficient of variation</td><td align="left">13 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.60</td></tr>
+<tr><td align="left">30 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.48</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.47</td><td align="left"></td></tr>
+<tr><td align="left">Years above the emissions baseline</td><td align="left">13 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">17</td></tr>
+<tr><td align="left">30 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">13</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">16</td><td align="left"></td></tr>
+<tr><td align="left">Net emissions above the emissions baseline</td><td align="left">13 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">1,481</td></tr>
+<tr><td align="left">30 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">703</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">485</td><td align="left"></td></tr>
+</tbody>
+</table>
+
+![Fig. 4](03.outputs/PNG/fig-baselines.png)
+
+*Fig. 4 Burned area and annual net emissions on disturbance baselines of 13, 30 and 53 years, Canada. (a) Burned area, 1972 to 2024. Bands, one and two SD each side of the background level. Dashed lines, each test’s mean + 2 × SD. Red points, years above the background level’s mean + 2 × SD, filled from 1990. (b) Net emissions under the four methods, 1990 to 2024, with their means. SD, standard deviation.*

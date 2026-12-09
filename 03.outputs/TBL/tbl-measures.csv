@@ -1,0 +1,19 @@
+Measure,Disturbance baseline,Stand disaggregation,No disaggregation,Threshold rule,Background level
+Years excluded,13 years,By stand,0,1,1
+Years excluded,30 years,By stand,0,1,7
+Years excluded,53 years,By stand,0,1,9
+Mean net emissions,13 years,44.6,180.4,148.9,154.1
+Mean net emissions,30 years,44.6,180.4,148.9,119.7
+Mean net emissions,53 years,44.6,180.4,148.9,108.3
+Standard deviation,13 years,24.0,183.9,95.9,92.0
+Standard deviation,30 years,24.0,183.9,95.9,57.7
+Standard deviation,53 years,24.0,183.9,95.9,50.9
+Coefficient of variation,13 years,0.54,1.02,0.64,0.60
+Coefficient of variation,30 years,0.54,1.02,0.64,0.48
+Coefficient of variation,53 years,0.54,1.02,0.64,0.47
+Years above the emissions baseline,13 years,9,17,16,17
+Years above the emissions baseline,30 years,9,17,16,13
+Years above the emissions baseline,53 years,9,17,16,16
+Net emissions above the emissions baseline,13 years,119,"2,218","1,481","1,481"
+Net emissions above the emissions baseline,30 years,119,"2,218","1,481",703
+Net emissions above the emissions baseline,53 years,119,"2,218","1,481",485

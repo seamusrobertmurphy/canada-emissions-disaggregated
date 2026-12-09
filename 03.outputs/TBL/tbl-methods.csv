@@ -1,0 +1,5 @@
+Method,Disaggregation filter,Sampling method,Left out of the national total,Baseline extent,13yrs,30yrs,53yrs
+"Stand disaggregation, Canada's inventory",Stand with over 20% of biomass killed,"Every stand, every year","That stand, until harvest age",None,44.6,44.6,44.6
+No disaggregation,None,None,Nothing,None,180.4,180.4,180.4
+Threshold rule,Year with burned area above mean plus 2 SD,All baseline years,All fire of that year,"13, 30 or 53 years to 2024",148.9,148.9,148.9
+Background level,Year with burned area above mean plus 2 SD,"Baseline years left after the years above mean plus 2 SD are removed, repeated until none is above",Fire above the mean of those years,"13, 30 or 53 years to 2024",154.1,119.7,108.3

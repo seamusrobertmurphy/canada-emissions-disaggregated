@@ -92,12 +92,28 @@ def is_footnote(tr):
     return len(tcs) > 1 and first[:1] in "#†‡" and not rest
 
 
+def span(tc):
+    """Columns a cell covers, more than one under a group label of a two-row header."""
+    gs = tc.find(f"{w('tcPr')}/{w('gridSpan')}")
+    return int(gs.get(w("val"))) if gs is not None else 1
+
+
+def columns_of(tr):
+    """Each cell of a row with the first column it covers and how many it covers."""
+    col = 0
+    for tc in tr.findall(w("tc")):
+        yield col, span(tc), tc
+        col += span(tc)
+
+
 def ensure_grid(tbl):
-    """The column grid, built from the first row when flextable wrote none. Word adds
-    the grid on save, so a file saved in Word has one and a fresh render does not."""
+    """The column grid, built from the rows when flextable wrote none. Word adds
+    the grid on save, so a file saved in Word has one and a fresh render does not.
+    Columns are counted through merged cells, since a group label in the first row
+    covers two or more."""
     grid = tbl.find(w("tblGrid"))
     if grid is None:
-        ncols = len(tbl.find(w("tr")).findall(w("tc")))
+        ncols = max(sum(span(tc) for tc in tr.findall(w("tc"))) for tr in tbl.findall(w("tr")))
         grid = etree.Element(w("tblGrid"))
         for _ in range(ncols):
             etree.SubElement(grid, w("gridCol")).set(w("w"), str(cm_to_twips(TABLE_WIDTH_CM) // ncols))
@@ -115,7 +131,10 @@ def content_needs(tbl, pt):
     for i, tr in enumerate(rows):
         if i == len(rows) - 1 and i > 0 and is_footnote(tr):
             continue
-        for k, tc in enumerate(tr.findall(w("tc"))[:ncols]):
+        for k, n, tc in columns_of(tr):
+            # a merged cell is held by the columns it covers, so it sets no one column's need
+            if n > 1 or k >= ncols:
+                continue
             for line in cell_lines(tc):
                 for piece in (line.split() if i == 0 else [line]):
                     need[k] = max(need[k], text_twips(piece, pt))
@@ -125,7 +144,8 @@ def content_needs(tbl, pt):
 def header_lines(tbl, widths, pt):
     """Lines the tallest header cell needs when its words wrap in the given widths."""
     most = 1
-    for tc, width in zip(tbl.findall(w("tr"))[0].findall(w("tc")), widths):
+    for k, n, tc in columns_of(tbl.findall(w("tr"))[0]):
+        width = sum(widths[k:k + n])
         room = width - CELL_MARGIN_TWIPS
         for line in cell_lines(tc):
             lines, cur = 1, 0
@@ -232,7 +252,8 @@ def format_table(tbl, spec=None, width=None):
                 c.set(w("w"), str(v))
             # cell widths follow the grid
             for tr in tbl.findall(w("tr")):
-                for tc, v in zip(tr.findall(w("tc")), new):
+                for k, n, tc in columns_of(tr):
+                    v = sum(new[k:k + n])
                     tcPr = props(tc, "tcPr")
                     for old in tcPr.findall(w("tcW")):
                         tcPr.remove(old)

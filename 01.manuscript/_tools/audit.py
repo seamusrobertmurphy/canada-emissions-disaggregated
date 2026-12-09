@@ -35,7 +35,7 @@ w = lambda tag: f"{{{W}}}{tag}"
 
 SET = ["Manuscript", "Title-page", "Cover-letter", "References", "Online-Resources"]
 SOURCES = ["Manuscript", "Cover-letter", "References", "Online-Resources"]
-CANON = {"treatments": "four", "accounts": "three"}
+CANON = {"treatments": "four", "methods": "four", "accounts": "three"}
 COUNT_WORDS = "one|two|both|three|four|five|six|seven|eight|nine|ten"
 # A year that is part of a document's name is not a result, such as "the 2013 Kyoto Protocol Supplement"
 NAMED_YEAR = re.compile(r"\b(?:19|20)\d{2}(?= (?:Kyoto Protocol Supplement|IPCC|Refinement|Wetlands Supplement|"
@@ -147,11 +147,11 @@ def check_abstract(sec):
 def check_glossary(texts):
     bad = []
     for name, text in texts:
-        for m in re.finditer(rf"(?i)\b({COUNT_WORDS})\s+(treatments|accounts)\b", text):
+        for m in re.finditer(rf"(?i)\b({COUNT_WORDS})\s+(treatments|methods|accounts)\b", text):
             if m.group(1).lower() != CANON[m.group(2).lower()]:
                 s = max(text.rfind(".", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
                 bad.append(f"{name}: {m.group(0)!r} in {text[s:m.end() + 40].strip()!r}")
-    return bad, "treatments counted four, accounts three"
+    return bad, "methods counted four, accounts three"
 
 
 def check_citations(ms_src, ref_src):
