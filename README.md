@@ -8,9 +8,9 @@ Escalating wildfire emissions worldwide are complicating national climate target
 
 ![Fig. 1](03.outputs/PNG/fig-zones.png)
 
-*Fig. 1 Global default layers of the Tier 1 fire estimate beside national datasets of higher tiers, mapped at one scale in EPSG:3978. (a) FAO 2010 ecological zones used to stratify IPCC biomass consumption defaults (IPCC 2006 pp. 2.45–2.46); (b) Fire Behaviour Prediction System fuel types (2026 release) grouped by fuel category; (c) IPCC default soil classes; and (d) Canadian Forest Service peatland map showing bog and fen by canopy.*
+*Fig. 1 Global layers of the Tier 1 fire estimate beside national datasets of higher tiers, mapped at one scale in EPSG:3978. (a) FAO 2010 ecological zones used to stratify IPCC biomass consumption defaults (IPCC 2006 pp. 2.45–2.46); (b) Fire Behaviour Prediction System fuel types (2026 release) grouped by fuel category; (c) IPCC default soil classes; and (d) Canadian Forest Service peatland map showing bog and fen by canopy.*
 
-*Tab. 1 Default parameters from the 2006 IPCC Guidelines (IPCC 2006 pp. 2.45–2.49) and 2013 Wetlands Supplement (Hiraishi et al. 2014 pp. 2.40–2.41) applied in the Tier 1 wildfire model for Canada’s managed forests. Biomass consumption is reported as mean (SE) for 2006 IPCC rows and mean (95% CI) for the organic soil row; combustion factor is reported as mean (SD). Wetlands Supplement emission factors are 362 ± 41 g CO2-C kg-1 and 9 ± 4 g CH4 kg-1. Additional IPCC defaults for specific fire types (crown, surface, post-logging slash burn, land clearing, and all-fire averages), non-forest vegetation (shrublands, savanna grasslands, tundra, and 2006 peatland), and drained organic soils are provided in Tab. S1 in Supplementary Material.*
+*Tab. 1 Default parameters from the 2006 IPCC Guidelines (IPCC 2006 pp. 2.45–2.49) and 2013 Wetlands Supplement (Hiraishi et al. 2014 pp. 2.40–2.41) applied in the Tier 1 wildfire model for Canada’s managed forests. Biomass consumption is reported as mean (SE) for 2006 IPCC rows and mean [95% CI] for the organic soil row; combustion factor is reported as mean (SD). Wetlands Supplement emission factors are 362 g CO2-C kg-1, 95% CI [321, 403], and 9 g CH4 kg-1, 95% CI [5, 13]. Additional IPCC defaults for specific fire types (crown, surface, post-logging slash burn, land clearing, and all-fire averages), non-forest vegetation (shrublands, savanna grasslands, tundra, and 2006 peatland), and drained organic soils are provided in Tab. S1 in Supplementary Material.*
 
 <table>
 <thead>
@@ -25,7 +25,7 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <tbody>
 <tr><td align="left">Boreal forest</td><td align="left">Wildfire (general)</td><td align="left">52.8 (48.4)</td><td align="left">0.40 (0.06)</td><td align="left">Extra tropical forest</td></tr>
 <tr><td align="left">Other temperate forests</td><td align="left">Wildfire</td><td align="left">19.8 (6.3)</td><td align="left"></td><td align="left">Extra tropical forest</td></tr>
-<tr><td align="left">Organic soil, boreal and temperate</td><td align="left">Wildfire (undrained peat)</td><td align="left">66 (46 to 86)</td><td align="left">1</td><td align="left">Wetlands Supplement, boreal and temperate</td></tr>
+<tr><td align="left">Organic soil, boreal and temperate</td><td align="left">Wildfire (undrained peat)</td><td align="left">66 [46, 86]</td><td align="left">1</td><td align="left">Wetlands Supplement, boreal and temperate</td></tr>
 </tbody>
 </table>
 

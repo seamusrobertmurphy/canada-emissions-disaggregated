@@ -1,4 +1,4 @@
 Vegetation,Subcategory,Biomass consumption (t ha⁻¹),Combustion factor,Emission factor row
 Boreal forest,Wildfire (general),52.8 (48.4),0.40 (0.06),Extra tropical forest
 Other temperate forests,Wildfire,19.8 (6.3),,Extra tropical forest
-"Organic soil, boreal and temperate",Wildfire (undrained peat),66 (46 to 86),1,"Wetlands Supplement, boreal and temperate"
+"Organic soil, boreal and temperate",Wildfire (undrained peat),"66 [46, 86]",1,"Wetlands Supplement, boreal and temperate"
