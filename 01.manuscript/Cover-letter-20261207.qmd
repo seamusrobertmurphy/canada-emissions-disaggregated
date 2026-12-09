@@ -4,7 +4,7 @@ format:
     reference-doc: ../04.references/style-letter.docx
 ---
 
-7 December 2026
+9 December 2026
 
 The Editors, iForest
 
@@ -12,11 +12,13 @@ Dear Editors,
 
 I submit "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances" as a Research Article.
 
-Guidelines of the Intergovernmental Panel on Climate Change let a country report natural disturbance apart from its managed land total. They left the method and the length of the record to each country, and few studies had compared them on one national record. This study compared four treatments of natural disturbance on three yearly series for Canada's managed forest from 1972 to 2024. Two series were rebuilt with the guidelines' Tier 1 method, and the third was Canada's inventory series. With management fixed, the treatments' mean annual reductions spread over 49.8 Mt CO~2~e on the burned area composite's series and 77.9 Mt on Canada's. Baseline length moved any treatment's mean by at most 6.8 and 16.2 Mt. Under the background level of the 2013 Kyoto Protocol Supplement, a baseline of 45 years instead of 13 cut the 90% half width from 111 to 58 Mt.
+The IPCC's 2019 Refinement allowed countries to disaggregate natural disturbances from their managed land totals, but left the method and the baseline to each country. Few studies have compared those choices on one national record.
+
+This study compared four disaggregation methods on Canada's annual net emissions from 1990 to 2024, using the IPCC Tier 1 method on the National Burned Area Composite. The methods were no disaggregation, Canada's stand disaggregation, a standard deviation threshold rule and the 2013 Kyoto Protocol Supplement's background level. The last two were tested on 13, 30 and 53 year disturbance baselines. The method changed mean net emissions most, from 44.6 Mt CO~2~e a year under stand disaggregation to 180.4 Mt with none. Baseline length mattered only under the background level, where a 53 year baseline excluded nine years of 1990 to 2024 against one on 13 years. Tier 1 emissions tracked the inventory's in each fire year (*r* = 0.994, *p* < 0.001). The results support reporting net emissions with their disaggregation method and baseline length.
 
 The work concerns forest inventory, forest monitoring and wildfire, within the scope of iForest. All of its code runs inside the manuscript source, which is in a public repository.
 
-The manuscript has three figures and five tables, 48 references and nine supplementary files. It is original, unpublished and not under consideration by another journal. I am the sole author, have no competing interests and received no funding.
+The manuscript has four figures, six tables, 46 references and five supplementary files. It is original, unpublished and not under consideration by another journal. I am the sole author, have no competing interests and received no funding.
 
 Yours sincerely,
 

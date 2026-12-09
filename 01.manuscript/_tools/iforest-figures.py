@@ -47,6 +47,18 @@ def vector(name, target):
         raise SystemExit(f"{name} is {cm:.2f} cm wide, under 18.0 cm")
     return f"{target.name}: vector PDF, {cm:.2f} cm wide, {target.stat().st_size / 1e6:.2f} Mb"
 
-for line in (raster("fig-zones-1.png", out / "fig1.tif"), vector("fig-accounts-1.pdf", out / "fig2.pdf"),
-             vector("fig-lines-1.pdf", out / "fig3.pdf"), raster("fig-cause-1.png", out / "figS1.png")):
+# The figures of the main text, numbered in the order their chunks print, as Quarto
+# numbers them. A chunk with "output: false" prints nothing and is skipped. Until
+# 9 December 2026 this was a fixed list, which wrote Fig. 3 into fig2.pdf, Fig. 2 into
+# fig3.pdf and no file for Fig. 4.
+chunks = re.findall(r"```\{r\}\n((?:#\|[^\n]*\n)+)", src.read_text(encoding="utf8"))
+printed = [re.search(r"#\| label: (fig-[\w-]+)", c).group(1) for c in chunks
+           if re.search(r"#\| label: fig-", c) and not re.search(r"#\| output: false", c)]
+maps = {"fig-zones"}  # raster maps go to TIFF, graphs to vector PDF
+lines = [raster(f"{f}-1.png", out / f"fig{i}.tif") if f in maps else vector(f"{f}-1.pdf", out / f"fig{i}.pdf")
+         for i, f in enumerate(printed, 1)]
+lines.append(raster("fig-cause-1.png", out / "figS1.png"))
+for i, f in enumerate(printed, 1):
+    print(f"  Fig. {i} = {f}")
+for line in lines:
     print(" ", line)
