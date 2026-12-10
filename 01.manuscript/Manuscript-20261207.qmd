@@ -1005,13 +1005,18 @@ measure_cells <- list(`Years excluded` = \(v) as.character(v$excluded), `Mean ne
   `Net emissions below the emissions baseline, 2020 to 2024` = \(v) num_k(v$below), `Above divided by below, 2020 to 2024` = \(v) num(v$above / v$below, 2),
   `Mean emissions baseline, 1995 to 2024` = \(v) num_k(v$level_all), `Years above the emissions baseline, 1995 to 2024` = \(v) as.character(v$years_above_all),
   `Net emissions above the emissions baseline, 1995 to 2024` = \(v) num_k(v$above_all), `Net emissions below the emissions baseline, 1995 to 2024` = \(v) num_k(v$below_all))
+# the four methods are the rows of each measure, and the three disturbance baselines are the columns
+measure_rows <- tibble::tibble(Method = c("Stand disaggregation", "No disaggregation", "Threshold rule", "Background level"), est = c("Canada", "NBAC", "NBAC", "NBAC"), m = c("canada", "none", "threshold", "background"))
 measures_table <- purrr::imap(measure_cells, function(cell, measure) {
-  column <- \(est, m) purrr::map_chr(baselines, \(n) cell(dplyr::filter(measures, estimate == est, method == m, n == !!n)))
-  tibble::tibble(Measure = measure, `Disturbance baseline` = paste(baselines, "years"), `Stand disaggregation` = column("Canada", "canada"),
-    `No disaggregation` = column("NBAC", "none"), `Threshold rule` = column("NBAC", "threshold"), `Background level` = column("NBAC", "background"))
+  purrr::pmap(measure_rows, function(Method, est, m) {
+    cells <- purrr::map_chr(baselines, \(n) cell(dplyr::filter(measures, estimate == est, method == m, n == !!n)))
+    tibble::tibble(Measure = measure, Method, !!!stats::setNames(as.list(cells), paste(baselines, "years")))
+  }) |>
+    purrr::list_rbind()
 }) |>
   purrr::list_rbind()
-measures_table$`Stand disaggregation`[measures_table$Measure == "Years excluded"] <- "By stand"
+measures_table[measures_table$Measure == "Years excluded" & measures_table$Method == "Stand disaggregation", paste(baselines, "years")] <- "By stand"
+stopifnot(nrow(measures_table) == 4 * length(measure_cells), identical(names(measures_table), c("Measure", "Method", paste(baselines, "years"))))
 # guards for the sentences that report the six periods
 ladder <- dplyr::filter(fixed_periods, estimate == "NBAC", method %in% tested) |>
   dplyr::arrange(method, first, n) |>
@@ -1357,6 +1362,8 @@ Across the six reporting periods from 1995 to 2024, a longer disturbance baselin
 #| tbl-cap: "Spread of Canada's annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada's reported total under stand disaggregation) and exceedances above the five-year emissions baseline, 1990 to 2024 (Mt CO~2~e). Disturbance baseline, burned-area record length ending in 2024 behind each test; emissions baseline, mean net emissions of the five years before a reporting period. Reporting period, 2020 to 2024, or each of the six five-year periods from 1995 to 2024."
 readr::write_csv(measures_table, "03.outputs/TBL/tbl-measures.csv")
 fmt_tbl(measures_table, right = names(measures_table)[-(1:2)]) |>
+  flextable::add_header_row(values = c("", "", "Disturbance baseline"), colwidths = c(1, 1, 3)) |>
+  flextable::align(align = "center", part = "header") |>
   flextable::merge_v(j = "Measure") |>
   flextable::valign(j = "Measure", valign = "top")
 ```
@@ -1367,7 +1374,7 @@ Baseline length altered annual net emissions only under the background level (@t
 
 ```{r}
 #| label: fig-baselines
-#| fig-cap: "Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test's mean + 2 × SD cutoff, and red points marking years above the background level's mean + 2 × SD (filled from 1990); and (b) net emissions of 2020 to 2024 against the emissions baseline of 2015 to 2019. SD, standard deviation."
+#| fig-cap: "Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test's mean + 2 × SD cutoff, and red points marking years above the background level's mean + 2 × SD (filled from 1990); and (b) net emissions in six reporting periods from 1995 to 2024, each against its emissions baseline (black line), the mean of the five years before it. SD, standard deviation."
 #| fig-width: 7.1
 #| fig-height: 8.4
 #| dev: [png, pdf]
@@ -1405,27 +1412,32 @@ panel_a <- ggplot2::ggplot(area, ggplot2::aes(year, mha)) +
   th
 keys <- c("Stand disaggregation", "No disaggregation", "Threshold rule, 13, 30 or 53 years", paste0("Background level, ", baselines, " years"))
 cases <- tibble::tibble(key = factor(keys, keys), est = c("Canada", rep("NBAC", 5)), m = c("canada", "none", "threshold", rep("background", 3)), n = c(13, 13, 13, baselines)) |>
-  dplyr::mutate(level = purrr::pmap_dbl(list(est, m, n), \(e, m, n) fp(e, m, n, 2020, "level")), above = purrr::pmap_dbl(list(est, m, n), \(e, m, n) fp(e, m, n, 2020, "above")),
-    below = purrr::pmap_dbl(list(est, m, n), \(e, m, n) fp(e, m, n, 2020, "below")), text = sprintf("Above %s, below %s Mt", num_k(above), num_k(below)))
-series <- purrr::pmap(cases, \(key, est, m, n, ...) tibble::tibble(key, year = 2015:2024, net = net_of(est, m, n, 2015:2024))) |>
-  purrr::list_rbind() |>
-  dplyr::left_join(cases[c("key", "level")], by = "key") |>
+  dplyr::mutate(above = purrr::pmap_dbl(list(est, m, n), \(e, m, n) ps(e, m, n, "above")), below = purrr::pmap_dbl(list(est, m, n), \(e, m, n) ps(e, m, n, "below")),
+    text = sprintf("Over six periods, above %s,\nbelow %s Mt", num_k(above), num_k(below)))
+series <- purrr::pmap(cases, \(key, est, m, n, ...) tibble::tibble(key, year = 1990:2024, net = net_of(est, m, n, 1990:2024))) |>
+  purrr::list_rbind()
+steps <- purrr::pmap(cases, \(key, est, m, n, ...) tibble::tibble(key, first = reporting_periods, level = purrr::map_dbl(reporting_periods, \(s) fp(est, m, n, s, "level")))) |>
+  purrr::list_rbind()
+bars <- dplyr::filter(series, year >= min(reporting_periods)) |>
+  dplyr::mutate(first = reporting_periods[findInterval(year, reporting_periods)]) |>
+  dplyr::left_join(steps, by = c("key", "first")) |>
   dplyr::mutate(gap = net - level)
-stopifnot(nrow(series) == 60, all(series$net > -60 & series$net < 1130))
+# each panel's bars sum to the six-period totals that Tab. 6 prints
+stopifnot(nrow(series) == 6 * 35, nrow(bars) == 6 * 30, !anyNA(bars$gap), all(series$net > -60 & series$net < 1130),
+  isTRUE(all.equal(unlist(dplyr::summarise(bars, a = sum(pmax(gap, 0)), b = sum(pmax(-gap, 0)), .by = key)[c("a", "b")], use.names = FALSE), unlist(cases[c("above", "below")], use.names = FALSE))))
 panel_b <- ggplot2::ggplot() +
-  ggplot2::annotate("rect", xmin = 2014.5, xmax = 2019.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
+  ggplot2::geom_vline(xintercept = seq(1994.5, 2019.5, 5), colour = "grey85", linewidth = 0.25) +
   ggplot2::geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.25) +
-  ggplot2::geom_rect(data = dplyr::filter(series, year >= 2020), ggplot2::aes(xmin = year - 0.4, xmax = year + 0.4, ymin = pmin(net, level), ymax = pmax(net, level), fill = gap > 0), alpha = 0.8) +
-  ggplot2::geom_segment(data = cases, ggplot2::aes(x = 2014.5, xend = 2024.5, y = level, yend = level), colour = "grey10", linewidth = 0.6) +
+  ggplot2::geom_rect(data = bars, ggplot2::aes(xmin = year - 0.42, xmax = year + 0.42, ymin = pmin(net, level), ymax = pmax(net, level), fill = gap > 0), alpha = 0.8) +
+  ggplot2::geom_segment(data = steps, ggplot2::aes(x = first - 0.5, xend = first + 4.5, y = level, yend = level), colour = "grey10", linewidth = 0.55) +
   ggplot2::geom_line(data = series, ggplot2::aes(year, net), colour = "grey40", linewidth = 0.3) +
-  ggplot2::geom_point(data = series, ggplot2::aes(year, net), colour = "grey20", size = 0.7) +
-  ggplot2::geom_text(data = cases, ggplot2::aes(x = 2014.7, y = 1080, label = text), size = 2.3, hjust = 0, colour = "grey15") +
-  ggplot2::annotate("text", x = 2017, y = 960, label = "Emissions\nbaseline", size = 2.1, colour = "grey45", lineheight = 0.9) +
+  ggplot2::geom_point(data = series, ggplot2::aes(year, net), colour = "grey20", size = 0.5) +
+  ggplot2::geom_text(data = cases, ggplot2::aes(x = 1990, y = 1125, label = text), size = 2.3, hjust = 0, vjust = 1, lineheight = 0.9, colour = "grey15") +
   ggplot2::facet_wrap(~key, ncol = 3) +
   ggplot2::scale_fill_manual(values = c(`TRUE` = "#e34948", `FALSE` = "#2a78d6"), labels = c(`TRUE` = "Above the emissions baseline", `FALSE` = "Below the emissions baseline"), name = NULL) +
-  ggplot2::scale_x_continuous(breaks = seq(2015, 2024, 3)) +
+  ggplot2::scale_x_continuous(breaks = seq(1990, 2020, 10)) +
   ggplot2::scale_y_continuous(limits = c(-60, 1130)) +
-  ggplot2::labs(x = NULL, y = expression("Net emissions (Mt CO"[2] * "e)"), title = "(b) Reporting period 2020 to 2024 against the emissions baseline") +
+  ggplot2::labs(x = NULL, y = expression("Net emissions (Mt CO"[2] * "e)"), title = "(b) Six reporting periods against the emissions baseline") +
   th +
   ggplot2::theme(legend.position = "bottom")
 patchwork::wrap_plots(panel_a, panel_b, ncol = 1, heights = c(1, 1.2)) & ggplot2::theme(plot.title = ggplot2::element_text(size = 9, face = "bold"))

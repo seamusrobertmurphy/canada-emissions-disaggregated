@@ -1,40 +1,53 @@
-Measure,Disturbance baseline,Stand disaggregation,No disaggregation,Threshold rule,Background level
-Years excluded,13 years,By stand,0,1,1
-Years excluded,30 years,By stand,0,1,7
-Years excluded,53 years,By stand,0,1,9
-Mean net emissions,13 years,44.6,180.4,148.9,154.1
-Mean net emissions,30 years,44.6,180.4,148.9,119.7
-Mean net emissions,53 years,44.6,180.4,148.9,108.3
-Standard deviation,13 years,24.0,183.9,95.9,92.0
-Standard deviation,30 years,24.0,183.9,95.9,57.7
-Standard deviation,53 years,24.0,183.9,95.9,50.9
-Coefficient of variation,13 years,0.54,1.02,0.64,0.60
-Coefficient of variation,30 years,0.54,1.02,0.64,0.48
-Coefficient of variation,53 years,0.54,1.02,0.64,0.47
-"Emissions baseline, mean of 2015 to 2019",13 years,25.4,200.5,200.5,200.5
-"Emissions baseline, mean of 2015 to 2019",30 years,25.4,200.5,200.5,160.4
-"Emissions baseline, mean of 2015 to 2019",53 years,25.4,200.5,200.5,105.4
-"Years above the emissions baseline, 2020 to 2024",13 years,2,3,2,2
-"Years above the emissions baseline, 2020 to 2024",30 years,2,3,2,0
-"Years above the emissions baseline, 2020 to 2024",53 years,2,3,2,0
-"Net emissions above the emissions baseline, 2020 to 2024",13 years,21.2,"1,174.0",278.5,278.5
-"Net emissions above the emissions baseline, 2020 to 2024",30 years,21.2,"1,174.0",278.5,0.0
-"Net emissions above the emissions baseline, 2020 to 2024",53 years,21.2,"1,174.0",278.5,0.0
-"Net emissions below the emissions baseline, 2020 to 2024",13 years,66.6,331.6,540.8,357.8
-"Net emissions below the emissions baseline, 2020 to 2024",30 years,66.6,331.6,540.8,449.2
-"Net emissions below the emissions baseline, 2020 to 2024",53 years,66.6,331.6,540.8,239.5
-"Above divided by below, 2020 to 2024",13 years,0.32,3.54,0.51,0.78
-"Above divided by below, 2020 to 2024",30 years,0.32,3.54,0.51,0.00
-"Above divided by below, 2020 to 2024",53 years,0.32,3.54,0.51,0.00
-"Mean emissions baseline, 1995 to 2024",13 years,49.3,149.0,149.0,149.0
-"Mean emissions baseline, 1995 to 2024",30 years,49.3,149.0,149.0,127.9
-"Mean emissions baseline, 1995 to 2024",53 years,49.3,149.0,149.0,116.8
-"Years above the emissions baseline, 1995 to 2024",13 years,9,19,18,18
-"Years above the emissions baseline, 1995 to 2024",30 years,9,19,18,14
-"Years above the emissions baseline, 1995 to 2024",53 years,9,19,18,12
-"Net emissions above the emissions baseline, 1995 to 2024",13 years,110.7,"2,236.4","1,340.8","1,340.8"
-"Net emissions above the emissions baseline, 1995 to 2024",30 years,110.7,"2,236.4","1,340.8",740.5
-"Net emissions above the emissions baseline, 1995 to 2024",53 years,110.7,"2,236.4","1,340.8",524.8
-"Net emissions below the emissions baseline, 1995 to 2024",13 years,341.1,873.8,"1,083.0",899.9
-"Net emissions below the emissions baseline, 1995 to 2024",30 years,341.1,873.8,"1,083.0",869.9
-"Net emissions below the emissions baseline, 1995 to 2024",53 years,341.1,873.8,"1,083.0",719.5
+Measure,Method,13 years,30 years,53 years
+Years excluded,Stand disaggregation,By stand,By stand,By stand
+Years excluded,No disaggregation,0,0,0
+Years excluded,Threshold rule,1,1,1
+Years excluded,Background level,1,7,9
+Mean net emissions,Stand disaggregation,44.6,44.6,44.6
+Mean net emissions,No disaggregation,180.4,180.4,180.4
+Mean net emissions,Threshold rule,148.9,148.9,148.9
+Mean net emissions,Background level,154.1,119.7,108.3
+Standard deviation,Stand disaggregation,24.0,24.0,24.0
+Standard deviation,No disaggregation,183.9,183.9,183.9
+Standard deviation,Threshold rule,95.9,95.9,95.9
+Standard deviation,Background level,92.0,57.7,50.9
+Coefficient of variation,Stand disaggregation,0.54,0.54,0.54
+Coefficient of variation,No disaggregation,1.02,1.02,1.02
+Coefficient of variation,Threshold rule,0.64,0.64,0.64
+Coefficient of variation,Background level,0.60,0.48,0.47
+"Emissions baseline, mean of 2015 to 2019",Stand disaggregation,25.4,25.4,25.4
+"Emissions baseline, mean of 2015 to 2019",No disaggregation,200.5,200.5,200.5
+"Emissions baseline, mean of 2015 to 2019",Threshold rule,200.5,200.5,200.5
+"Emissions baseline, mean of 2015 to 2019",Background level,200.5,160.4,105.4
+"Years above the emissions baseline, 2020 to 2024",Stand disaggregation,2,2,2
+"Years above the emissions baseline, 2020 to 2024",No disaggregation,3,3,3
+"Years above the emissions baseline, 2020 to 2024",Threshold rule,2,2,2
+"Years above the emissions baseline, 2020 to 2024",Background level,2,0,0
+"Net emissions above the emissions baseline, 2020 to 2024",Stand disaggregation,21.2,21.2,21.2
+"Net emissions above the emissions baseline, 2020 to 2024",No disaggregation,"1,174.0","1,174.0","1,174.0"
+"Net emissions above the emissions baseline, 2020 to 2024",Threshold rule,278.5,278.5,278.5
+"Net emissions above the emissions baseline, 2020 to 2024",Background level,278.5,0.0,0.0
+"Net emissions below the emissions baseline, 2020 to 2024",Stand disaggregation,66.6,66.6,66.6
+"Net emissions below the emissions baseline, 2020 to 2024",No disaggregation,331.6,331.6,331.6
+"Net emissions below the emissions baseline, 2020 to 2024",Threshold rule,540.8,540.8,540.8
+"Net emissions below the emissions baseline, 2020 to 2024",Background level,357.8,449.2,239.5
+"Above divided by below, 2020 to 2024",Stand disaggregation,0.32,0.32,0.32
+"Above divided by below, 2020 to 2024",No disaggregation,3.54,3.54,3.54
+"Above divided by below, 2020 to 2024",Threshold rule,0.51,0.51,0.51
+"Above divided by below, 2020 to 2024",Background level,0.78,0.00,0.00
+"Mean emissions baseline, 1995 to 2024",Stand disaggregation,49.3,49.3,49.3
+"Mean emissions baseline, 1995 to 2024",No disaggregation,149.0,149.0,149.0
+"Mean emissions baseline, 1995 to 2024",Threshold rule,149.0,149.0,149.0
+"Mean emissions baseline, 1995 to 2024",Background level,149.0,127.9,116.8
+"Years above the emissions baseline, 1995 to 2024",Stand disaggregation,9,9,9
+"Years above the emissions baseline, 1995 to 2024",No disaggregation,19,19,19
+"Years above the emissions baseline, 1995 to 2024",Threshold rule,18,18,18
+"Years above the emissions baseline, 1995 to 2024",Background level,18,14,12
+"Net emissions above the emissions baseline, 1995 to 2024",Stand disaggregation,110.7,110.7,110.7
+"Net emissions above the emissions baseline, 1995 to 2024",No disaggregation,"2,236.4","2,236.4","2,236.4"
+"Net emissions above the emissions baseline, 1995 to 2024",Threshold rule,"1,340.8","1,340.8","1,340.8"
+"Net emissions above the emissions baseline, 1995 to 2024",Background level,"1,340.8",740.5,524.8
+"Net emissions below the emissions baseline, 1995 to 2024",Stand disaggregation,341.1,341.1,341.1
+"Net emissions below the emissions baseline, 1995 to 2024",No disaggregation,873.8,873.8,873.8
+"Net emissions below the emissions baseline, 1995 to 2024",Threshold rule,"1,083.0","1,083.0","1,083.0"
+"Net emissions below the emissions baseline, 1995 to 2024",Background level,899.9,869.9,719.5

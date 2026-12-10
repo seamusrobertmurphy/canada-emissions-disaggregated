@@ -91,18 +91,42 @@ def to_pipe_table(chunk: str) -> tuple[str, str] | None:
     body = re.search(r"<tbody>(.*?)</tbody>", tb, re.S)
     if not head or not body:
         return None
-    heads = [clean(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)]
+    # A header of two rows, such as "Background level" spanning three columns, becomes one row: each
+    # column keeps its own name, prefixed by the label that spans it, "Background level, 13 yrs".
+    head_rows = re.findall(r"<tr[^>]*>(.*?)</tr>", head.group(1), re.S) or [head.group(1)]
+    head_row = head_rows[-1]
+    heads = [clean(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", head_row, re.S)]
+    for upper_row in head_rows[:-1]:
+        upper = []
+        for attrs, text in re.findall(r"<th([^>]*)>(.*?)</th>", upper_row, re.S):
+            span = re.search(r'colspan="(\d+)"', attrs)
+            upper += [clean(text)] * (int(span.group(1)) if span else 1)
+        if len(upper) == len(heads):
+            heads = [f"{u}, {h}" if u else h for u, h in zip(upper, heads)]
     aligns = []
-    for attrs in re.findall(r"<th([^>]*)>", head.group(1)):
+    for attrs in re.findall(r"<th([^>]*)>", head_row):
         if "text-align: right" in attrs:
             aligns.append("---:")
         elif "text-align: center" in attrs:
             aligns.append(":---:")
         else:
             aligns.append(":---")
-    rows = []
+    # A cell merged down several rows, such as a measure named once beside its four methods, leaves an
+    # empty cell in each row below it, so every value stays under its own column.
+    rows, carry = [], {}
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body.group(1), re.S):
-        cells = [clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        cells = []
+        for attrs, text in re.findall(r"<t[dh]([^>]*)>(.*?)</t[dh]>", tr, re.S):
+            while carry.get(len(cells), 0) > 0:
+                carry[len(cells)] -= 1
+                cells.append("")
+            span = re.search(r'rowspan="(\d+)"', attrs)
+            if span:
+                carry[len(cells)] = int(span.group(1)) - 1
+            cells.append(clean(text))
+        while carry.get(len(cells), 0) > 0:
+            carry[len(cells)] -= 1
+            cells.append("")
         if cells:
             rows.append(cells)
     if not heads or not rows:

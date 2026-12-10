@@ -34,23 +34,21 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <table>
 <thead>
 <tr>
-<th width="2000" align="left"></th>
-<th width="2000" align="left">Mean net emissions (Mt CO2e a year)</th>
 <th width="2000" align="left">Method</th>
 <th width="2000" align="left">Disaggregation filter</th>
 <th width="2000" align="left">Sampling method</th>
 <th width="2000" align="left">Left out of the national total</th>
 <th width="2000" align="left">Baseline extent</th>
-<th width="2000" align="left">13 yrs</th>
-<th width="2000" align="left">30 yrs</th>
-<th width="2000" align="left">53 yrs</th>
+<th width="2000" align="left">Mean net emissions (Mt CO2e a year), 13 yrs</th>
+<th width="2000" align="left">Mean net emissions (Mt CO2e a year), 30 yrs</th>
+<th width="2000" align="left">Mean net emissions (Mt CO2e a year), 53 yrs</th>
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">Stand disaggregation, Canada's inventory</td><td align="left">Stand with over 20% of biomass killed</td><td align="left">Every stand, every year</td><td align="left">That stand, until harvest age</td><td align="left">None</td><td align="left">44.6</td><td align="left">44.6</td><td align="left">44.6</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">No disaggregation</td><td align="left">None</td><td align="left">None</td><td align="left">Nothing</td><td align="left">None</td><td align="left">180.4</td><td align="left">180.4</td><td align="left">180.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Threshold rule</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">All baseline years</td><td align="left">All fire of that year</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">148.9</td><td align="left">148.9</td><td align="left">148.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">Background level</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">Baseline years left after years above mean plus 2 SD are removed, repeated until none is above</td><td align="left">Fire above the mean of those years</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">Stand disaggregation, Canada's inventory</td><td align="left">Stand with over 20% of biomass killed</td><td align="left">Every stand, every year</td><td align="left">That stand, until harvest age</td><td align="left">None</td><td align="left">44.6</td><td align="left">44.6</td><td align="left">44.6</td></tr>
+<tr><td align="left">No disaggregation</td><td align="left">None</td><td align="left">None</td><td align="left">Nothing</td><td align="left">None</td><td align="left">180.4</td><td align="left">180.4</td><td align="left">180.4</td></tr>
+<tr><td align="left">Threshold rule</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">All baseline years</td><td align="left">All fire of that year</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">148.9</td><td align="left">148.9</td><td align="left">148.9</td></tr>
+<tr><td align="left">Background level</td><td align="left">Year with burned area above mean plus 2 SD</td><td align="left">Baseline years left after years above mean plus 2 SD are removed, repeated until none is above</td><td align="left">Fire above the mean of those years</td><td align="left">13, 30 or 53 years to 2024</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td></tr>
 </tbody>
 </table>
 
@@ -132,53 +130,51 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <table>
 <thead>
 <tr>
-<th width="2000" align="left"></th>
-<th width="2000" align="left">Background level</th>
 <th width="2000" align="left">Year</th>
 <th width="2000" align="left">Stand disaggregation</th>
 <th width="2000" align="left">No disaggregation</th>
 <th width="2000" align="left">Threshold rule</th>
-<th width="2000" align="left">13 yrs</th>
-<th width="2000" align="left">30 yrs</th>
-<th width="2000" align="left">53 yrs</th>
+<th width="2000" align="left">Background level, 13 yrs</th>
+<th width="2000" align="left">Background level, 30 yrs</th>
+<th width="2000" align="left">Background level, 53 yrs</th>
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">1990</td><td align="left">61.0</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1991</td><td align="left">51.0</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1992</td><td align="left">62.0</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1993</td><td align="left">74.0</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1994</td><td align="left">64.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1995</td><td align="left">73.0</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">158.9</td><td align="left">138.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1996</td><td align="left">62.0</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1997</td><td align="left">59.0</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1998</td><td align="left">51.0</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">123.9</td><td align="left">106.5</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">1999</td><td align="left">55.0</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2000</td><td align="left">62.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2001</td><td align="left">47.0</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2002</td><td align="left">79.0</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2003</td><td align="left">76.0</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2004</td><td align="left">75.0</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2005</td><td align="left">81.0</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2006</td><td align="left">60.0</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2007</td><td align="left">58.0</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2008</td><td align="left">46.0</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2009</td><td align="left">14.0</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2010</td><td align="left">41.0</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2011</td><td align="left">40.0</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2012</td><td align="left">26.0</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2013</td><td align="left">28.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2014</td><td align="left">6.4</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">95.2</td><td align="left">74.0</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2015</td><td align="left">42.0</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">124.8</td><td align="left">105.1</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2016</td><td align="left">26.0</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2017</td><td align="left">19.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">108.7</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2018</td><td align="left">24.0</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">102.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2019</td><td align="left">16.0</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2020</td><td align="left">26.0</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2021</td><td align="left">14.0</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">104.0</td><td align="left">82.5</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2022</td><td align="left">46.0</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2023</td><td align="left">−8.7</td><td align="left">1096.1</td><td align="left">−8.7</td><td align="left">174.4</td><td align="left">85.1</td><td align="left">62.8</td><td align="left"></td><td align="left"></td></tr>
-<tr><td align="left">2024</td><td align="left">4.3</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">94.4</td><td align="left">73.0</td><td align="left"></td><td align="left"></td></tr>
+<tr><td align="left">1990</td><td align="left">61.0</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td><td align="left">70.5</td></tr>
+<tr><td align="left">1991</td><td align="left">51.0</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td><td align="left">84.4</td></tr>
+<tr><td align="left">1992</td><td align="left">62.0</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td><td align="left">48.8</td></tr>
+<tr><td align="left">1993</td><td align="left">74.0</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td><td align="left">150.7</td></tr>
+<tr><td align="left">1994</td><td align="left">64.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td><td align="left">128.0</td></tr>
+<tr><td align="left">1995</td><td align="left">73.0</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">343.1</td><td align="left">158.9</td><td align="left">138.4</td></tr>
+<tr><td align="left">1996</td><td align="left">62.0</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td><td align="left">90.8</td></tr>
+<tr><td align="left">1997</td><td align="left">59.0</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td><td align="left">40.4</td></tr>
+<tr><td align="left">1998</td><td align="left">51.0</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">225.2</td><td align="left">123.9</td><td align="left">106.5</td></tr>
+<tr><td align="left">1999</td><td align="left">55.0</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td><td align="left">107.9</td></tr>
+<tr><td align="left">2000</td><td align="left">62.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td><td align="left">47.0</td></tr>
+<tr><td align="left">2001</td><td align="left">47.0</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td><td align="left">53.4</td></tr>
+<tr><td align="left">2002</td><td align="left">79.0</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td><td align="left">195.8</td></tr>
+<tr><td align="left">2003</td><td align="left">76.0</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td><td align="left">169.6</td></tr>
+<tr><td align="left">2004</td><td align="left">75.0</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td><td align="left">210.4</td></tr>
+<tr><td align="left">2005</td><td align="left">81.0</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td><td align="left">167.6</td></tr>
+<tr><td align="left">2006</td><td align="left">60.0</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td><td align="left">162.2</td></tr>
+<tr><td align="left">2007</td><td align="left">58.0</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td><td align="left">176.3</td></tr>
+<tr><td align="left">2008</td><td align="left">46.0</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td><td align="left">114.4</td></tr>
+<tr><td align="left">2009</td><td align="left">14.0</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td><td align="left">69.4</td></tr>
+<tr><td align="left">2010</td><td align="left">41.0</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td><td align="left">188.2</td></tr>
+<tr><td align="left">2011</td><td align="left">40.0</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td><td align="left">158.9</td></tr>
+<tr><td align="left">2012</td><td align="left">26.0</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td><td align="left">142.5</td></tr>
+<tr><td align="left">2013</td><td align="left">28.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td><td align="left">81.0</td></tr>
+<tr><td align="left">2014</td><td align="left">6.4</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">241.1</td><td align="left">95.2</td><td align="left">74.0</td></tr>
+<tr><td align="left">2015</td><td align="left">42.0</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">325.2</td><td align="left">124.8</td><td align="left">105.1</td></tr>
+<tr><td align="left">2016</td><td align="left">26.0</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td><td align="left">114.6</td></tr>
+<tr><td align="left">2017</td><td align="left">19.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">247.0</td><td align="left">108.7</td></tr>
+<tr><td align="left">2018</td><td align="left">24.0</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">219.9</td><td align="left">102.8</td></tr>
+<tr><td align="left">2019</td><td align="left">16.0</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td><td align="left">95.8</td></tr>
+<tr><td align="left">2020</td><td align="left">26.0</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td><td align="left">−21.8</td></tr>
+<tr><td align="left">2021</td><td align="left">14.0</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">305.1</td><td align="left">104.0</td><td align="left">82.5</td></tr>
+<tr><td align="left">2022</td><td align="left">46.0</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td><td align="left">91.2</td></tr>
+<tr><td align="left">2023</td><td align="left">−8.7</td><td align="left">1096.1</td><td align="left">−8.7</td><td align="left">174.4</td><td align="left">85.1</td><td align="left">62.8</td></tr>
+<tr><td align="left">2024</td><td align="left">4.3</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">374.4</td><td align="left">94.4</td><td align="left">73.0</td></tr>
 </tbody>
 </table>
 
@@ -188,56 +184,68 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <thead>
 <tr>
 <th width="2000" align="left">Measure</th>
-<th width="2000" align="left">Disturbance baseline</th>
-<th width="2000" align="left">Stand disaggregation</th>
-<th width="2000" align="left">No disaggregation</th>
-<th width="2000" align="left">Threshold rule</th>
-<th width="2000" align="left">Background level</th>
+<th width="2000" align="left">Method</th>
+<th width="2000" align="left">Disturbance baseline, 13 years</th>
+<th width="2000" align="left">Disturbance baseline, 30 years</th>
+<th width="2000" align="left">Disturbance baseline, 53 years</th>
 </tr>
 </thead>
 <tbody>
-<tr><td align="left">Years excluded</td><td align="left">13 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">1</td></tr>
-<tr><td align="left">30 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">7</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">By stand</td><td align="left">0</td><td align="left">1</td><td align="left">9</td><td align="left"></td></tr>
-<tr><td align="left">Mean net emissions</td><td align="left">13 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">154.1</td></tr>
-<tr><td align="left">30 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">119.7</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">44.6</td><td align="left">180.4</td><td align="left">148.9</td><td align="left">108.3</td><td align="left"></td></tr>
-<tr><td align="left">Standard deviation</td><td align="left">13 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">92.0</td></tr>
-<tr><td align="left">30 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">57.7</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">24.0</td><td align="left">183.9</td><td align="left">95.9</td><td align="left">50.9</td><td align="left"></td></tr>
-<tr><td align="left">Coefficient of variation</td><td align="left">13 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.60</td></tr>
-<tr><td align="left">30 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.48</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.47</td><td align="left"></td></tr>
-<tr><td align="left">Emissions baseline, mean of 2015 to 2019</td><td align="left">13 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">200.5</td></tr>
-<tr><td align="left">30 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">160.4</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">105.4</td><td align="left"></td></tr>
-<tr><td align="left">Years above the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">2</td></tr>
-<tr><td align="left">30 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">0</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">0</td><td align="left"></td></tr>
-<tr><td align="left">Net emissions above the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">278.5</td></tr>
-<tr><td align="left">30 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">0.0</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">0.0</td><td align="left"></td></tr>
-<tr><td align="left">Net emissions below the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">357.8</td></tr>
-<tr><td align="left">30 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">449.2</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">239.5</td><td align="left"></td></tr>
-<tr><td align="left">Above divided by below, 2020 to 2024</td><td align="left">13 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.78</td></tr>
-<tr><td align="left">30 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.00</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.00</td><td align="left"></td></tr>
-<tr><td align="left">Mean emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">149.0</td></tr>
-<tr><td align="left">30 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">127.9</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">116.8</td><td align="left"></td></tr>
-<tr><td align="left">Years above the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">18</td></tr>
-<tr><td align="left">30 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">14</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">12</td><td align="left"></td></tr>
-<tr><td align="left">Net emissions above the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">1,340.8</td></tr>
-<tr><td align="left">30 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">740.5</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">524.8</td><td align="left"></td></tr>
-<tr><td align="left">Net emissions below the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">899.9</td></tr>
-<tr><td align="left">30 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">869.9</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">719.5</td><td align="left"></td></tr>
+<tr><td align="left">Years excluded</td><td align="left">Stand disaggregation</td><td align="left">By stand</td><td align="left">By stand</td><td align="left">By stand</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">0</td><td align="left">0</td><td align="left">0</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">1</td><td align="left">1</td><td align="left">1</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">1</td><td align="left">7</td><td align="left">9</td></tr>
+<tr><td align="left">Mean net emissions</td><td align="left">Stand disaggregation</td><td align="left">44.6</td><td align="left">44.6</td><td align="left">44.6</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">180.4</td><td align="left">180.4</td><td align="left">180.4</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">148.9</td><td align="left">148.9</td><td align="left">148.9</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">154.1</td><td align="left">119.7</td><td align="left">108.3</td></tr>
+<tr><td align="left">Standard deviation</td><td align="left">Stand disaggregation</td><td align="left">24.0</td><td align="left">24.0</td><td align="left">24.0</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">183.9</td><td align="left">183.9</td><td align="left">183.9</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">95.9</td><td align="left">95.9</td><td align="left">95.9</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">92.0</td><td align="left">57.7</td><td align="left">50.9</td></tr>
+<tr><td align="left">Coefficient of variation</td><td align="left">Stand disaggregation</td><td align="left">0.54</td><td align="left">0.54</td><td align="left">0.54</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">1.02</td><td align="left">1.02</td><td align="left">1.02</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">0.64</td><td align="left">0.64</td><td align="left">0.64</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">0.60</td><td align="left">0.48</td><td align="left">0.47</td></tr>
+<tr><td align="left">Emissions baseline, mean of 2015 to 2019</td><td align="left">Stand disaggregation</td><td align="left">25.4</td><td align="left">25.4</td><td align="left">25.4</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">200.5</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">200.5</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">200.5</td><td align="left">160.4</td><td align="left">105.4</td></tr>
+<tr><td align="left">Years above the emissions baseline, 2020 to 2024</td><td align="left">Stand disaggregation</td><td align="left">2</td><td align="left">2</td><td align="left">2</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">3</td><td align="left">3</td><td align="left">3</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">2</td><td align="left">2</td><td align="left">2</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">2</td><td align="left">0</td><td align="left">0</td></tr>
+<tr><td align="left">Net emissions above the emissions baseline, 2020 to 2024</td><td align="left">Stand disaggregation</td><td align="left">21.2</td><td align="left">21.2</td><td align="left">21.2</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">1,174.0</td><td align="left">1,174.0</td><td align="left">1,174.0</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">278.5</td><td align="left">278.5</td><td align="left">278.5</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">278.5</td><td align="left">0.0</td><td align="left">0.0</td></tr>
+<tr><td align="left">Net emissions below the emissions baseline, 2020 to 2024</td><td align="left">Stand disaggregation</td><td align="left">66.6</td><td align="left">66.6</td><td align="left">66.6</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">331.6</td><td align="left">331.6</td><td align="left">331.6</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">540.8</td><td align="left">540.8</td><td align="left">540.8</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">357.8</td><td align="left">449.2</td><td align="left">239.5</td></tr>
+<tr><td align="left">Above divided by below, 2020 to 2024</td><td align="left">Stand disaggregation</td><td align="left">0.32</td><td align="left">0.32</td><td align="left">0.32</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">3.54</td><td align="left">3.54</td><td align="left">3.54</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">0.51</td><td align="left">0.51</td><td align="left">0.51</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">0.78</td><td align="left">0.00</td><td align="left">0.00</td></tr>
+<tr><td align="left">Mean emissions baseline, 1995 to 2024</td><td align="left">Stand disaggregation</td><td align="left">49.3</td><td align="left">49.3</td><td align="left">49.3</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">149.0</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">149.0</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">149.0</td><td align="left">127.9</td><td align="left">116.8</td></tr>
+<tr><td align="left">Years above the emissions baseline, 1995 to 2024</td><td align="left">Stand disaggregation</td><td align="left">9</td><td align="left">9</td><td align="left">9</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">19</td><td align="left">19</td><td align="left">19</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">18</td><td align="left">18</td><td align="left">18</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">18</td><td align="left">14</td><td align="left">12</td></tr>
+<tr><td align="left">Net emissions above the emissions baseline, 1995 to 2024</td><td align="left">Stand disaggregation</td><td align="left">110.7</td><td align="left">110.7</td><td align="left">110.7</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">2,236.4</td><td align="left">2,236.4</td><td align="left">2,236.4</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">1,340.8</td><td align="left">1,340.8</td><td align="left">1,340.8</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">1,340.8</td><td align="left">740.5</td><td align="left">524.8</td></tr>
+<tr><td align="left">Net emissions below the emissions baseline, 1995 to 2024</td><td align="left">Stand disaggregation</td><td align="left">341.1</td><td align="left">341.1</td><td align="left">341.1</td></tr>
+<tr><td align="left"></td><td align="left">No disaggregation</td><td align="left">873.8</td><td align="left">873.8</td><td align="left">873.8</td></tr>
+<tr><td align="left"></td><td align="left">Threshold rule</td><td align="left">1,083.0</td><td align="left">1,083.0</td><td align="left">1,083.0</td></tr>
+<tr><td align="left"></td><td align="left">Background level</td><td align="left">899.9</td><td align="left">869.9</td><td align="left">719.5</td></tr>
 </tbody>
 </table>
 
 ![Fig. 4](03.outputs/PNG/fig-baselines.png)
 
-*Fig. 4 Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test’s mean + 2 × SD cutoff, and red points marking years above the background level’s mean + 2 × SD (filled from 1990); and (b) net emissions of 2020 to 2024 against the emissions baseline of 2015 to 2019. SD, standard deviation.*
+*Fig. 4 Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test’s mean + 2 × SD cutoff, and red points marking years above the background level’s mean + 2 × SD (filled from 1990); and (b) net emissions in six reporting periods from 1995 to 2024, each against its emissions baseline (black line), the mean of the five years before it. SD, standard deviation.*
