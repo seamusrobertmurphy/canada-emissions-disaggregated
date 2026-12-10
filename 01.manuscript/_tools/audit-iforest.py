@@ -19,7 +19,7 @@ of nine checks fails.
      list after the references, no picture inside, and no more than 2.5 Mb.
   9. A sentence runs past 30 words outside citation brackets, quotations and test statistics in
      parentheses, or the prose holds
-     an em-dash, a plus or minus sign, or "per cent" after a numeral.
+     an em-dash, a plus or minus sign outside an interval in square brackets, or "per cent" after a numeral.
 With --selftest each fault is planted in a fresh copy under SCRATCH_DIR, and its check must then
 fail and name the planted fault, so a check that cannot fail is caught. The set itself is never written.
 """
@@ -46,6 +46,8 @@ UNPRINTED_YEAR = re.compile(r"abstract number ((?:19|20)\d{2}) is not printed")
 # a test or an estimate in parentheses, such as (F(4, 7996) = 215.266, p < 0.001), is not counted as words
 STATISTIC = re.compile(r"\((?:[^()]|\([^()]*\))*[=<](?:[^()]|\([^()]*\))*\)")
 ABBREVIATION = re.compile(r"\b(et al|Fig|Tab|pp|p|vs|e\.g|i\.e|No|Vol|Ch|Eq)\.(?=[\s\u00a0])")
+# an interval written as its bounds in square brackets, 421 [388 ± 461], the form set on 9 December 2026
+INTERVAL = re.compile(r"\[[^\[\]±]*±[^\[\]±]*\]")
 
 
 def text_of(sec, names):
@@ -159,7 +161,7 @@ def check_prose(sec):
             # a heading, or the list of terms under an equation, is not a sentence
             if st.startswith("Heading") or not t.strip() or t.startswith("Where"):
                 continue
-            if "—" in t or "±" in t:
+            if "—" in t or "±" in INTERVAL.sub("", t):
                 bad.append(f"{name}: an em-dash or a plus or minus sign in {t[:70]!r}")
             m = re.search(r"\d per cent", t)
             if m:
@@ -237,7 +239,7 @@ def selftest(docx, scratch, words):
         ("3 glossary counts", in_docx("This study compared four", "With five treatments, this study compared four"), "five treatments"),
         ("4 references", in_source, "works cited in"),
         ("5 tables and figures", in_docx("Tab. 1", "Tab. 9"), "9 is cited but absent"),
-        ("6 supplementary items", lambda copy: (copy / f"Supplementary-{date}" / "Tab_S1.pdf").unlink(), "Tab_S1.pdf"),
+        ("6 supplementary items", lambda copy: next((copy / f"Supplementary-{date}").glob("Tab_S1.*")).unlink(), "Tab_S1."),
         ("7 borrowed numbers in brackets", in_docx("On Canada’s record", "As Table 2.4 gave, on Canada’s record"), "Table 2.4"),
         ("8 layout", in_docx(">Figure legends<", ">Legends<"), "Legends"),
         ("9 prose rules", in_docx("On Canada’s record", long_sentence + " On Canada’s record"), "planted sentence"),
