@@ -182,7 +182,7 @@ Escalating wildfire emissions worldwide are complicating national climate target
 </tbody>
 </table>
 
-*Tab. 6 Spread of Canada’s annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada’s reported total under stand disaggregation) and exceedances above the five-year emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, burned-area record length ending in 2024 behind each test; emissions baseline, rolling mean net emissions of the preceding five years from 1995 to 2024.*
+*Tab. 6 Spread of Canada’s annual net emissions under four methods of disaggregating natural disturbance using the Tier 1 natural disturbance series (alongside Canada’s reported total under stand disaggregation) and exceedances above the five-year emissions baseline, 1990 to 2024 (Mt CO2e). Disturbance baseline, burned-area record length ending in 2024 behind each test; emissions baseline, mean net emissions of the five years before a reporting period. Reporting period, 2020 to 2024, or each of the six five-year periods from 1995 to 2024.*
 
 <table>
 <thead>
@@ -208,15 +208,36 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <tr><td align="left">Coefficient of variation</td><td align="left">13 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.60</td></tr>
 <tr><td align="left">30 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.48</td><td align="left"></td></tr>
 <tr><td align="left">53 years</td><td align="left">0.54</td><td align="left">1.02</td><td align="left">0.64</td><td align="left">0.47</td><td align="left"></td></tr>
-<tr><td align="left">Years above the emissions baseline</td><td align="left">13 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">17</td></tr>
-<tr><td align="left">30 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">13</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">9</td><td align="left">17</td><td align="left">16</td><td align="left">16</td><td align="left"></td></tr>
-<tr><td align="left">Net emissions above the emissions baseline</td><td align="left">13 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">1,481</td></tr>
-<tr><td align="left">30 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">703</td><td align="left"></td></tr>
-<tr><td align="left">53 years</td><td align="left">119</td><td align="left">2,218</td><td align="left">1,481</td><td align="left">485</td><td align="left"></td></tr>
+<tr><td align="left">Emissions baseline, mean of 2015 to 2019</td><td align="left">13 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">200.5</td></tr>
+<tr><td align="left">30 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">160.4</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">25.4</td><td align="left">200.5</td><td align="left">200.5</td><td align="left">105.4</td><td align="left"></td></tr>
+<tr><td align="left">Years above the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">2</td></tr>
+<tr><td align="left">30 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">0</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">2</td><td align="left">3</td><td align="left">2</td><td align="left">0</td><td align="left"></td></tr>
+<tr><td align="left">Net emissions above the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">278.5</td></tr>
+<tr><td align="left">30 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">0.0</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">21.2</td><td align="left">1,174.0</td><td align="left">278.5</td><td align="left">0.0</td><td align="left"></td></tr>
+<tr><td align="left">Net emissions below the emissions baseline, 2020 to 2024</td><td align="left">13 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">357.8</td></tr>
+<tr><td align="left">30 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">449.2</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">66.6</td><td align="left">331.6</td><td align="left">540.8</td><td align="left">239.5</td><td align="left"></td></tr>
+<tr><td align="left">Above divided by below, 2020 to 2024</td><td align="left">13 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.78</td></tr>
+<tr><td align="left">30 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.00</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">0.32</td><td align="left">3.54</td><td align="left">0.51</td><td align="left">0.00</td><td align="left"></td></tr>
+<tr><td align="left">Mean emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">149.0</td></tr>
+<tr><td align="left">30 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">127.9</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">49.3</td><td align="left">149.0</td><td align="left">149.0</td><td align="left">116.8</td><td align="left"></td></tr>
+<tr><td align="left">Years above the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">18</td></tr>
+<tr><td align="left">30 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">14</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">9</td><td align="left">19</td><td align="left">18</td><td align="left">12</td><td align="left"></td></tr>
+<tr><td align="left">Net emissions above the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">1,340.8</td></tr>
+<tr><td align="left">30 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">740.5</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">110.7</td><td align="left">2,236.4</td><td align="left">1,340.8</td><td align="left">524.8</td><td align="left"></td></tr>
+<tr><td align="left">Net emissions below the emissions baseline, 1995 to 2024</td><td align="left">13 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">899.9</td></tr>
+<tr><td align="left">30 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">869.9</td><td align="left"></td></tr>
+<tr><td align="left">53 years</td><td align="left">341.1</td><td align="left">873.8</td><td align="left">1,083.0</td><td align="left">719.5</td><td align="left"></td></tr>
 </tbody>
 </table>
 
 ![Fig. 4](03.outputs/PNG/fig-baselines.png)
 
-*Fig. 4 Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test’s mean + 2 × SD cutoff, and red points marking years above the background level’s mean + 2 × SD (filled from 1990); and (b) net emissions and period means under the four methods from 1990 to 2024. SD, standard deviation.*
+*Fig. 4 Burned area and annual net emissions across disturbance baselines of 13, 30, and 53 years for Canada. (a) Burned area from 1972 to 2024, with bands showing one and two SD around the background level, dashed lines showing each test’s mean + 2 × SD cutoff, and red points marking years above the background level’s mean + 2 × SD (filled from 1990); and (b) net emissions of 2020 to 2024 against the emissions baseline of 2015 to 2019. SD, standard deviation.*
