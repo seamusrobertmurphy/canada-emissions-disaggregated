@@ -1,8 +1,8 @@
 Ecological zone,Burned 1990 to 2024 (kha a year),Burned 2023 (kha),Biomass consumption (t/ha),CO2 (Mt),CH4 (kt),N2O (kt),CO2e (Mt),Uncertainty (%)
 Boreal tundra woodland,427,4591,52.8,380.3,1139,63.0,428.9,180
 Boreal coniferous forest,594,3600,52.8,298.2,893,49.4,336.3,180
-Temperate mountain system,118,638,19.8,19.8,59,3.3,22.4,64
+Temperate mountain system,118,638,19.8,19.8,59,3.3,22.4,65
 Boreal mountain system,101,215,52.8,17.8,53,3.0,20.1,180
-Temperate continental forest,25,91,19.8,2.8,8,0.5,3.2,64
-Temperate oceanic forest,0,2,19.8,0.1,0,0.0,0.1,64
+Temperate continental forest,25,91,19.8,2.8,8,0.5,3.2,65
+Temperate oceanic forest,0,2,19.8,0.1,0,0.0,0.1,65
 All zones,1265,9136,50.2,719.0,2154,119.2,810.9,175

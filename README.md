@@ -75,10 +75,10 @@ Escalating wildfire emissions worldwide are complicating national climate target
 <tbody>
 <tr><td align="left">Boreal tundra woodland</td><td align="left">427</td><td align="left">4591</td><td align="left">52.8</td><td align="left">380.3</td><td align="left">1139</td><td align="left">63.0</td><td align="left">428.9</td><td align="left">180</td></tr>
 <tr><td align="left">Boreal coniferous forest</td><td align="left">594</td><td align="left">3600</td><td align="left">52.8</td><td align="left">298.2</td><td align="left">893</td><td align="left">49.4</td><td align="left">336.3</td><td align="left">180</td></tr>
-<tr><td align="left">Temperate mountain system</td><td align="left">118</td><td align="left">638</td><td align="left">19.8</td><td align="left">19.8</td><td align="left">59</td><td align="left">3.3</td><td align="left">22.4</td><td align="left">64</td></tr>
+<tr><td align="left">Temperate mountain system</td><td align="left">118</td><td align="left">638</td><td align="left">19.8</td><td align="left">19.8</td><td align="left">59</td><td align="left">3.3</td><td align="left">22.4</td><td align="left">65</td></tr>
 <tr><td align="left">Boreal mountain system</td><td align="left">101</td><td align="left">215</td><td align="left">52.8</td><td align="left">17.8</td><td align="left">53</td><td align="left">3.0</td><td align="left">20.1</td><td align="left">180</td></tr>
-<tr><td align="left">Temperate continental forest</td><td align="left">25</td><td align="left">91</td><td align="left">19.8</td><td align="left">2.8</td><td align="left">8</td><td align="left">0.5</td><td align="left">3.2</td><td align="left">64</td></tr>
-<tr><td align="left">Temperate oceanic forest</td><td align="left">0</td><td align="left">2</td><td align="left">19.8</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.1</td><td align="left">64</td></tr>
+<tr><td align="left">Temperate continental forest</td><td align="left">25</td><td align="left">91</td><td align="left">19.8</td><td align="left">2.8</td><td align="left">8</td><td align="left">0.5</td><td align="left">3.2</td><td align="left">65</td></tr>
+<tr><td align="left">Temperate oceanic forest</td><td align="left">0</td><td align="left">2</td><td align="left">19.8</td><td align="left">0.1</td><td align="left">0</td><td align="left">0.0</td><td align="left">0.1</td><td align="left">65</td></tr>
 <tr><td align="left">All zones</td><td align="left">1265</td><td align="left">9136</td><td align="left">50.2</td><td align="left">719.0</td><td align="left">2154</td><td align="left">119.2</td><td align="left">810.9</td><td align="left">175</td></tr>
 </tbody>
 </table>
