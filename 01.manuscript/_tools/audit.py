@@ -8,6 +8,7 @@ for beside it under the same date. The script exits with status 1 if any of eigh
   1. A word from the list in the repository's hidden, untracked settings folder appears in the five files or their sources.
   2. A number in the abstract is not printed in the Results.
   3. A glossary count is used two ways, treatments other than four or accounts other than three.
+     A count after "other", as in "the other two methods", names part of the set and passes.
   4. A work cited in the manuscript source is missing from the References source, or listed there and never cited.
   5. A figure, table or Online Resource is first cited out of order, cited and absent, or present and never cited.
   6. A borrowed table, figure or box number sits outside its citation bracket.
@@ -148,6 +149,9 @@ def check_glossary(texts):
     bad = []
     for name, text in texts:
         for m in re.finditer(rf"(?i)\b({COUNT_WORDS})\s+(treatments|methods|accounts)\b", text):
+            # "the other two methods" names part of the four, so it is not a second count; allowed 11 December 2026
+            if re.search(r"(?i)\bother\s+$", text[max(0, m.start() - 12):m.start()]):
+                continue
             if m.group(1).lower() != CANON[m.group(2).lower()]:
                 s = max(text.rfind(".", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
                 bad.append(f"{name}: {m.group(0)!r} in {text[s:m.end() + 40].strip()!r}")
