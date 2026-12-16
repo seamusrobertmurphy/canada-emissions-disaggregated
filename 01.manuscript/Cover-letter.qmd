@@ -27,7 +27,7 @@ The method changed mean net emissions most, by 94.0 Mt CO~2~e a year between sta
 
 The work concerns forest inventory, monitoring and wildfire, within iForest's scope. Its code runs inside the manuscript source, in a public repository, so a country without a stand-level carbon model could approximate fire-year emissions from burned area records.
 
-The manuscript has four figures, six tables, 49 references and six supplementary files. It is original, unpublished and not under consideration elsewhere. I am the sole author, have no competing interests and received no funding.
+The manuscript has four figures, six tables, 48 references and six supplementary files. It is original, unpublished and not under consideration elsewhere. I am the sole author, have no competing interests and received no funding.
 
 Yours sincerely,
 
