@@ -1,0 +1,35 @@
+---
+format:
+  docx:
+    reference-doc: ../04.references/style-letter.docx
+---
+
+Dr. Seamus Murphy\
+TÜV SÜD, 2187 Comox Ave,\
+Comox, BC V9M 1P5, Canada
+
+16 December 2026
+
+Prof Marco Borghetti and Dr Gabriele Bucci,\
+Editor-in-Chief, iForest
+
+**RE:** Submission of original research article to iForest Journal
+
+Dear Editors,
+
+I submit "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances" as a Research Article.
+
+The IPCC's 2019 Refinement allowed countries to disaggregate natural disturbances from their managed land totals, but left the method and the baseline to each country. Few studies have compared those methodological designs on one national record. Most national inventories included natural disturbances, while the bookkeeping and integrated assessment models of the IPCC's Sixth Assessment Report typically counted only direct human-induced fluxes as anthropogenic. An IPCC expert meeting addressed that difference in July 2024.
+
+This study compared four disaggregation methods on Canada's annual net emissions from 1990 to 2024, using the IPCC Tier 1 method on the National Burned Area Composite. Canada's stand disaggregation, first reported in 2017 and reviewed by an international panel of forest scientists, was the reference. The others were no disaggregation, a standard deviation threshold rule and the 2013 Kyoto Protocol Supplement's background level, the last two on 13, 30 and 53 year disturbance baselines.
+
+The method changed mean net emissions most, by 94.0 Mt CO~2~e a year between stand disaggregation and none, more than twice Canada's reported mean of 44.6 Mt. Baseline length came second, mattering only under the background level. Because burned forest area averaged 2.9 times as much over 2012 to 2024 as over 1972 to 2011, longer baselines set lower background levels. On the 53 year baseline, the background level excluded 12 years of 1990 to 2024, most after 2013, against one on 13 years. Longer baselines therefore treated more of the increase in burned area as natural disturbance. Stand disaggregation came closest to the global models' definition of anthropogenic fluxes. Tier 1 fire-year emissions tracked the inventory's, but later-year emissions and removals did not.
+
+The work concerns forest inventory, monitoring and wildfire, within iForest's scope. Its code runs inside the manuscript source, in a public repository, so a country without a stand-level carbon model could approximate fire-year emissions from burned area records.
+
+The manuscript has four figures, six tables, 49 references and six supplementary files. It is original, unpublished and not under consideration elsewhere. I am the sole author, have no competing interests and received no funding.
+
+Yours sincerely,
+
+Seamus Murphy, MSc, PhD\
+ORCID 0000-0002-1792-0351

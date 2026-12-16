@@ -1,0 +1,23 @@
+{
+  "title": "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances: code and data",
+  "upload_type": "software",
+  "description": "<p>Code, derived data and the manifest of every input for the article of the same title. The whole analysis runs inside the manuscript source, 01.manuscript/Manuscript.qmd.</p><p>Escalating wildfire emissions worldwide are complicating national climate targets, carbon offset programs and greenhouse gas accounting. Under the IPCC Good Practice Guidance of 2003, national inventories counted all emissions and removals on managed land as human-caused, a convention later called the managed land proxy. This convention proves problematic for countries such as Canada, where one severe fire season can shift the land use sector from net sink to net source. The IPCC’s 2019 Refinement retained this proxy but allowed countries to disaggregate natural disturbances by a method of their own design. Canada had done so since 2017, by stand disaggregation. From 1990 to 2024, the sector averaged a net source of 44.6 Mt CO2e a year with disaggregation and 119.9 without. In 2023, its largest fire year, Canada reported a net sink of 8.7 Mt CO2e with disaggregation and a net source of 991.3 without. Few studies have compared disaggregation methods and baseline lengths on one national record. This study compared four disaggregation methods on Canada’s annual net emissions, using the IPCC Tier 1 method and the National Burned Area Composite. Stand disaggregation was evaluated against no disaggregation, a standard deviation threshold rule and the 2013 Kyoto Protocol Supplement’s background level, on 13, 30 and 53 year disturbance baselines. Under the Tier 1 reconstruction, net emissions averaged 138.5 Mt CO2e a year with no disaggregation and 116.8 under the threshold rule, which excluded only 2023 on every baseline. The background level gave 120.2 with one year excluded on the 13 year baseline, and 83.0 with 12 excluded on the 53 year baseline. These means differed most between stand and no disaggregation, less between baseline lengths, and least between the two rules. Without disaggregation, 2020 to 2024 summed 719.0 Mt CO2e above the emissions baseline, the 2015 to 2019 mean, against 2.8 under the 53 year background level. Tier 1 fire-year emissions tracked the inventory’s (r = 0.993, p < 0.001) as both followed burned area, but later years did not. These results support reporting net emissions with the disaggregation method, baseline length and regrowth period, in inventories and carbon-credit programs.</p>",
+  "creators": [
+    {
+      "name": "Murphy, Seamus",
+      "orcid": "0000-0002-1792-0351",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "keywords": [
+    "natural disturbance",
+    "disaggregation",
+    "managed forest",
+    "greenhouse gas inventory",
+    "wildfire",
+    "carbon sink"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

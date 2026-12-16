@@ -1,0 +1,134 @@
+---
+title: "Supplementary material"
+subtitle: "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances"
+format:
+  docx:
+    reference-doc: ../04.references/style-formal-sections.docx
+bibliography: ../04.references/references.bib
+csl: ../04.references/iforest.csl
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: or-setup
+fmt_tbl <- function(df, right = NULL) {
+  right <- union(names(df)[vapply(df, is.numeric, TRUE)], right)
+  flextable::flextable(df) |>
+    flextable::fontsize(size = 9, part = "all") |>
+    flextable::align(align = "center", part = "header") |>
+    flextable::align(j = setdiff(names(df), right), align = "left", part = "body") |>
+    flextable::align(j = right, align = "right", part = "body") |>
+    flextable::colformat_int(big.mark = "") |>
+    flextable::padding(padding.top = 1, padding.bottom = 1, part = "all") |>
+    flextable::set_table_properties(layout = "autofit", width = 1)
+}
+read_tbl <- function(f) readr::read_csv(file.path("../03.outputs/TBL", f), show_col_types = FALSE, col_types = readr::cols(.default = "c"))
+# A table wider than the portrait text on one line sits on a landscape page. Pandoc copies the
+# properties of the reference document's first section, its page size, margins, footers and line
+# numbers, to the end of the rendered file. Each section break below repeats those properties,
+# with the page's width and height swapped on a landscape page. Only the first section keeps the
+# blank first-page footer and the page number start, so the page numbers run on through every
+# section. The last section takes its properties from the reference document, so this file uses
+# style-formal.docx without those two, built here when it is missing.
+reference <- "../04.references/style-formal.docx"
+sections_reference <- "../04.references/style-formal-sections.docx"
+first_page_only <- '<w:titlePg/>|<w:pgNumType[^>]*/>|<w:(footer|header)Reference[^>]*w:type="first"[^>]*/>'
+if (!file.exists(sections_reference)) local({
+  dir <- tempfile()
+  utils::unzip(reference, exdir = dir)
+  body <- file.path(dir, "word", "document.xml")
+  xml <- readChar(body, file.size(body), useBytes = TRUE)
+  first <- regmatches(xml, regexpr("<w:sectPr[ >].*?</w:sectPr>", xml, perl = TRUE))
+  writeChar(sub(first, gsub(first_page_only, "", first), xml, fixed = TRUE), body, eos = NULL, useBytes = TRUE)
+  zip::zip(file.path(normalizePath(dirname(sections_reference)), basename(sections_reference)),
+           list.files(dir, recursive = TRUE, all.files = TRUE), include_directories = FALSE, root = dir)
+})
+section <- gsub(">\\s+<", "><", as.character(xml2::xml_find_first(
+  xml2::read_xml(unz(reference, "word/document.xml")), "//w:sectPr")))
+section_end <- function(landscape = FALSE, first = FALSE) {
+  x <- if (first) section else gsub(first_page_only, "", section)
+  if (landscape) {
+    size <- regmatches(x, regexpr("<w:pgSz[^>]*/>", x))
+    x <- sub(size, sprintf('<w:pgSz w:w="%s" w:h="%s" w:orient="landscape"/>',
+                           sub('.*w:h="(\\d+)".*', "\\1", size), sub('.*w:w="(\\d+)".*', "\\1", size)), x, fixed = TRUE)
+  }
+  knitr::raw_block(paste0("<w:p><w:pPr>", x, "</w:pPr></w:p>"), type = "openxml")
+}
+```
+
+Supplementary material of the article. Each item is cited in the article by its name, and each is also supplied as its own file. The code that produced every table and figure is in the article's source file in the repository named in the Data availability statement.
+
+```{r}
+section_end(first = TRUE)
+```
+
+**Tab. S1** Tier 1 defaults of the 2006 Guidelines matched to Canada's ecological zones. The zones and their codes followed the ecological zone table of the forest land chapter, and the area was each zone's extent within Canada. Biomass consumption was the product of fuel load and combustion factor in the IPCC biomass consumption table, as mean and standard error. The combustion factor came from the IPCC combustion factor table, as mean and standard deviation. The combustion factor table gave no wildfire value for other temperate forests or for grassland, so the values of all other temperate forests and of all savanna grasslands were used. The emission factors were the IPCC emission factor row named, as mean and standard deviation. Tundra had no printed error and no combustion factor. The second part gave the rows left out of Tab. 1, the other IPCC fire types and vegetation and the drained peat row of the 2013 Wetlands Supplement.
+
+```{r}
+fmt_tbl(read_tbl("tbl-defaults.csv"))
+```
+
+```{=openxml}
+<w:p/>
+```
+
+```{r}
+fmt_tbl(read_tbl("tbl-rows-s1.csv"), right = c("Biomass consumption (t/ha)", "Combustion factor"))
+```
+
+```{r}
+section_end(landscape = TRUE)
+```
+
+**Tab. S2** Burned area inside the managed forest map from the Landsat check and from the National Burned Area Composite, 1985 to 2024. The check mapped each agency fire over 200 ha in the Canadian National Fire Database with one threshold of the relative differenced vegetation index, as the article's Methods describe. Fires not mapped had no usable Landsat image before or after the fire, except one fire of 2018, whose extent was too large to process.
+
+```{r}
+landsat <- read_tbl("or-landsat.csv")
+fmt_tbl(landsat, right = names(landsat)[2:6])
+```
+
+**Fig. S1** Area burned in Canada and British Columbia by year and recorded cause, 1990 to 2024, from the National Burned Area Composite. Natural, human and unknown are the causes the composite recorded.
+
+![](Figures/figS1.png){width=6.5in}
+
+```{r}
+section_end()
+```
+
+**Tab. S3** Each term of the Tier 1 fire estimate as the global default supplied it and as the national datasets supply it. The national datasets are the 2026 Fire Behaviour Prediction fuel types and the peatland map of the Canadian Forest Service. The burned areas are from MCD64A1 and the National Burned Area Composite, and the emission factors and natural share from the inventory's own method. Areas are counted on the 2 km grid described in the article's Methods.
+
+```{r}
+fmt_tbl(read_tbl("tbl-tier2.csv"))
+```
+
+**Tab. S4** Fuel consumption and emission factors behind the estimates generated by the FAOSTAT algorithm for Canada, 2001 to 2024, recovered by division. Fuel was biomass burned divided by burned area, named by the row of the IPCC biomass consumption table it equalled. Each emission factor was the gas emitted divided by biomass burned. Every item's factors equalled the savanna and grassland row of the IPCC emission factor table, whose extra tropical forest row is given last for comparison. No carbon dioxide was disseminated for the savanna, grassland and shrubland items.
+
+```{r}
+fmt_tbl(read_tbl("tbl-coefficients.csv"))
+```
+
+```{r}
+section_end(landscape = TRUE)
+```
+
+```{r}
+fao <-with(read_tbl("or-faostat.csv"), stats::setNames(value, name))
+```
+
+For 2023, the estimates generated by the FAOSTAT algorithm gave Canada's forest fires `r fao[["co2_2023_mt"]]` Mt of carbon dioxide [@fao2025fires]. The total came from `r fao[["other_forest_ha"]]` hectares in the other forest item, at `r fao[["other_forest_fuel"]]` tonnes of dry matter per hectare. The rerun matched the algorithm's burned area within `r fao[["burned_area_within"]]`% in every year over the five items. Of the `r fao[["item_year_values"]]` item and year values, `r fao[["within_2_per_cent"]]`% fell within 2% of the estimates. The algorithm classed 2023 with the 2022 land cover map and 2024 with the 2023 map, the latest it had. The algorithm's forest pixels covered `r fao[["forest_boreal_mha"]]` Mha in boreal and `r fao[["forest_temperate_mha"]]` Mha in temperate zones. At the IPCC rows for all boreal and all other temperate forests, the pixels gave `r fao[["pixel_fuel"]]` tonnes per hectare, the fuel in the estimates [@ipcc2006guidelines, p. 2.45]. The recovered coefficients, `r fao[["co2_g_kg"]]` g of carbon dioxide and `r fao[["ch4_g_kg"]]` g of methane per kilogram, were those of the savanna and grassland row of the IPCC emission factor table [@ipcc2006guidelines, p. 2.47]. The methane coefficient was `r fao[["ch4_share"]]`% of the extra tropical forest value.
+
+The algorithm placed `r fao[["savanna_area_share"]]`% of the area burned between 2001 and 2024 in its savanna, grassland and shrubland items [@fao2025fires]. The items took `r fao[["savanna_fuel_low"]]` and `r fao[["savanna_fuel_high"]]` tonnes of dry matter per hectare, and "only the non-CO~2~ emissions (N~2~O and CH~4~) are disseminated" for them, following the IPCC Guidelines [@fao2025fires]. The woody savanna and savanna classes of the MCD12Q1 map took savanna fuel values in the estimates. Canada's organic soil fires were zero in the estimates, as for every country outside Southeast Asia [@fao2025fires]. By Equations 3.1 and 3.2, the fuel and emission factor terms gave the estimate an uncertainty of `r fao[["uncertainty_low"]]` to `r fao[["uncertainty_high"]]`%, so its 2023 interval contained zero.
+
+**Tab. S5** Canada's mean annual net emissions under the four methods with each natural disturbance estimate, 1990 to 2024. Values are in Mt CO~2~e yr^-1^. The threshold rule and the background level set their excluded years on burned forest area, so each excluded the same years with either estimate. Tier 1, the natural disturbance estimate built in the article; Canada's inventory, the natural disturbance component of the 2026 National Inventory Report, as published; 13 yrs, 2012 to 2024; 30 yrs, 1995 to 2024; 53 yrs, 1972 to 2024.
+
+```{r}
+fmt_tbl(read_tbl("or-methods-inventory.csv"), right = c("13 yrs", "30 yrs", "53 yrs"))
+```
+
+**References**
+
+::: {#refs}
+:::

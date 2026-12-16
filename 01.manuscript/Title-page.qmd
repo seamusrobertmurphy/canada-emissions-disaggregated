@@ -1,0 +1,26 @@
+---
+title: "Net emissions and removals from Canada's managed forestland with and without the disaggregation of natural disturbances"
+format:
+  docx:
+    reference-doc: ../04.references/style-letter.docx
+---
+
+## Author
+
+Seamus Murphy, ORCID 0000-0002-1792-0351.
+
+## Affiliation
+
+Independent researcher, Vancouver, British Columbia, Canada.
+
+## Corresponding author
+
+Seamus Murphy, seamusrobertmurphy@gmail.com.
+
+## Keywords
+
+Natural disturbance, disaggregation, managed forest, greenhouse gas inventory, wildfire, carbon sink.
+
+## Running title
+
+Natural disturbance and baseline length in Canada.
